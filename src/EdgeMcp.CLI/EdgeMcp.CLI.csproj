@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net9.0</TargetFramework>
+    <AssemblyName>edgecli</AssemblyName>
+    <RootNamespace>EdgeMcp.CLI</RootNamespace>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+
+    <PackAsTool>true</PackAsTool>
+    <ToolCommandName>edgecli</ToolCommandName>
+    <PackageId>EdgeMcp.CLI</PackageId>
+    <Title>EdgeMcp CLI</Title>
+    <Description>Fast, plan-driven Microsoft Edge automation for coding agents: a dedicated Edge session over DevTools, numbered page controls, and a System One decision loop.</Description>
+    <PackageTags>edge;browser;automation;cdp;devtools;agent;cli;dotnet-tool</PackageTags>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageRequireLicenseAcceptance>false</PackageRequireLicenseAcceptance>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="..\..\README.md" Pack="true" PackagePath="\" Visible="false" />
+    <None Include="..\..\LICENSE" Pack="true" PackagePath="\" Visible="false" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\EdgeMcp.Core\EdgeMcp.Core.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <AssemblyName>EdgeMcp.Core</AssemblyName>
+    <RootNamespace>EdgeMcp.Core</RootNamespace>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="EdgeMcp.Tests" />
+    <InternalsVisibleTo Include="edgecli" />
+    <InternalsVisibleTo Include="EdgeMcp.McpServer" />
+  </ItemGroup>
+
+</Project>

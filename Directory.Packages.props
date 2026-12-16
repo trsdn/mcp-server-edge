@@ -1,0 +1,36 @@
+<Project>
+  <!-- Central Package Management for consistent versions across solution -->
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+    <CentralPackageTransitivePinningEnabled>true</CentralPackageTransitivePinningEnabled>
+  </PropertyGroup>
+
+  <!-- Referenced directly by a project. -->
+  <ItemGroup>
+    <PackageVersion Include="Microsoft.Extensions.Hosting" Version="9.0.4" />
+    <PackageVersion Include="ModelContextProtocol" Version="0.9.0-preview.2" />
+  </ItemGroup>
+
+  <!-- Test project only. -->
+  <ItemGroup>
+    <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="17.12.0" />
+    <PackageVersion Include="xunit" Version="2.9.3" />
+    <PackageVersion Include="xunit.runner.visualstudio" Version="3.1.5" />
+  </ItemGroup>
+
+  <!--
+    Transitive pins. No project references these by name; they are pulled in by
+    Microsoft.Extensions.Hosting and ModelContextProtocol, and are pinned here
+    because CentralPackageTransitivePinningEnabled is on. Removing one does not
+    remove the dependency - it only surrenders control of which version restores.
+    Each is present in the resolved graph; verify with project.assets.json before
+    touching this list.
+  -->
+  <ItemGroup>
+    <PackageVersion Include="Microsoft.Extensions.Configuration" Version="9.0.4" />
+    <PackageVersion Include="Microsoft.Extensions.DependencyInjection" Version="9.0.4" />
+    <PackageVersion Include="Microsoft.Extensions.Logging" Version="9.0.4" />
+    <PackageVersion Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.3" />
+    <PackageVersion Include="System.Text.Json" Version="10.0.16" />
+  </ItemGroup>
+</Project>
