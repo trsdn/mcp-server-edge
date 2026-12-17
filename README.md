@@ -85,7 +85,9 @@ edgecli run --url https://example.org/orders --goal "Look up order 4711 and show
 
 - Each step is one control action; write steps with the visible labels.
 - `--values` names text the run may type; only slot names reach the model.
-- `--escalate auto` (default) re-asks an unsure step once with Luna; `none` disables, or name a model.
+- `--escalate auto` (default) re-asks an unsure step once with Luna; `luna`, `ms11`, a model id, or `none` to
+  disable. Without `--escalate` the run uses the value saved with `edgecli decision set --escalate`.
+- `edgecli run --help` lists every option.
 - An unfinished run keeps its tab, so you can observe, act directly or hand it over.
 - The model sees the goal, steps, page title and host/path (only the file name for local files), control labels
   and visible headings/status texts. Field values are never read.
@@ -162,7 +164,15 @@ The failed luna-only pizza runs submitted the form without the "Extra Cheese" to
 
 Decisions are off until `edgecli decision enable` (or `EDGEMCP_DECISIONS=on`). Each run needs `--allow-cloud`
 (`allowCloud`) for non-loopback endpoints. `edgecli decision set --endpoint ... --model ...` configures another
-endpoint; see `edgecli decision status`.
+endpoint and `edgecli decision set --escalate auto|luna|ms11|none|<model>` the escalation that `run`/`edge_run`
+use when no per-call `--escalate`/`escalate` is given. `edgecli decision status` shows `escalate` (the setting)
+and `escalation` (the resolved model, or null). `decision set` without an option, or with `--help`, prints its
+usage and changes nothing.
+
+`edgecli-fast` forwards `decision` commands to a running service like any other command (the service runs them
+with the caller's working directory and `EDGEMCP_*` variables and reads the configuration file per call). The
+service runs one request at a time, so `decision status` waits for a run in progress; with no service the
+managed `edgecli` answers in-process.
 
 ## Other browsers
 

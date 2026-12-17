@@ -14,6 +14,8 @@ namespace EdgeMcp.CLI;
 internal static class Daemon
 {
     private static readonly TimeSpan IdleTimeout = TimeSpan.FromMinutes(15);
+    // decision only reads or writes the configuration file: once .NET runs, that is quicker here than starting a
+    // service for it (edgecli-fast forwards it to a running one instead). Help needs no service either.
     private static readonly HashSet<string> LocalOnly = new(StringComparer.OrdinalIgnoreCase) { "serve", "help", "version", "decision" };
 
     /// <summary>The package version without the source revision, as recorded for edgecli-fast at install.</summary>
@@ -21,7 +23,7 @@ internal static class Daemon
         (typeof(Daemon).Assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion ?? "0").Split('+')[0];
 
     public static bool ShouldForward(string[] args) =>
-        args.Length > 0 && !LocalOnly.Contains(args[0])
+        args.Length > 0 && !LocalOnly.Contains(args[0]) && !DaemonProtocol.AsksForHelp(args)
         && !string.Equals(Environment.GetEnvironmentVariable("EDGEMCP_DAEMON"), "off", StringComparison.OrdinalIgnoreCase);
 
     public static async Task<(int ExitCode, string Output)?> TryForwardAsync(string[] args, string? input, CancellationToken cancellationToken)

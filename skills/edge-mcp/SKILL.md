@@ -37,5 +37,6 @@ the agent's own Edge (separate profile, never the user's browser). Every tool re
 
 - `edge_mode` `visible` when the user wants to watch, `headless` to keep the desktop quiet.
 - Decisions need `edgecli decision enable` (or `EDGEMCP_DECISIONS=on`). Pass `allowCloud:true` yourself for an
-  already approved task; do not ask again for the same scope.
+  already approved task; do not ask again for the same scope. `edge_run` `escalate` overrides the escalation
+  saved with `edgecli decision set --escalate` (default auto: Luna for unsure steps).
 - Never drive banking, payment or admin pages without explicit instruction.

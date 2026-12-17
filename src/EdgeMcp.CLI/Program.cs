@@ -2,7 +2,11 @@ using EdgeMcp.CLI;
 
 if (args.Length == 0 || args[0] is "help" or "--help" or "-h")
 {
-    CliApp.WriteHelp();
+    // `edgecli help run` prints the same usage as `edgecli run --help`.
+    if (args is ["help", var topic, ..] && CliApp.CommandUsage(topic.ToLowerInvariant(), new CliArgs(args.Skip(2))) is { } usage)
+        Console.WriteLine(usage);
+    else
+        CliApp.WriteHelp(Console.Out);
     return 0;
 }
 

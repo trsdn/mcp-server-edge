@@ -41,8 +41,7 @@ internal static class Program
     }
 
     private static bool Forwardable(string[] args) =>
-        args.Length > 0
-        && args[0].ToLowerInvariant() is not ("serve" or "help" or "--help" or "-h" or "version" or "--version" or "-v" or "decision")
+        DaemonProtocol.NativeForwards(args)
         && !string.Equals(Environment.GetEnvironmentVariable("EDGEMCP_DAEMON"), "off", StringComparison.OrdinalIgnoreCase);
 
     private static async Task<(int Exit, string Output)?> TryForwardAsync(string pipeName, string[] args, string? input)

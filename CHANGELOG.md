@@ -2,6 +2,19 @@
 
 ## [Unreleased]
 
+### Added
+- `edgecli decision set --escalate auto|luna|ms11|none|<model>` persists the escalation; `run`/`edge_run` use it
+  when no per-call `--escalate` is given. `decision status` shows `escalate` and the resolved `escalation` model.
+- `edgecli run --help` (and `edgecli help run`) prints the run usage; `edgecli decision set --help` the set options.
+
+### Changed
+- `edgecli-fast` forwards `decision` commands to the running service instead of always starting the managed CLI.
+
+### Fixed
+- `edgecli run --help` printed the `--allow-cloud` consent error instead of help.
+- `edgecli decision set` without an option, or with `--help`/`-h`, prints usage and no longer rewrites the
+  configuration.
+
 ## [0.1.0] - 2026-12-17
 
 ### Added
