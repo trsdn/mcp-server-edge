@@ -29,3 +29,8 @@
 - Tabs in the headless session open in their own window: a hidden background tab ran its timers only about once
   per second and no animation frames. The session also starts with background throttling disabled (from the next
   start of the agent's Edge).
+- `stop`, `mode` and `handover` no longer fail while an Edge update is pending: Edge restarted itself on close and
+  kept the profile, so the next start timed out after about 27 s. The restart is ended, an Edge left over on the
+  agent's own profile is ended at the next `start`/`stop`, and another Edge using a custom `--profile` gives a clear
+  error naming its process. `stop` only waits for a restart when the closed Edge started one (1.3 s instead of up
+  to 7.6 s in the handover/mode test).

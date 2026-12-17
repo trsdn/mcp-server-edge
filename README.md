@@ -22,6 +22,10 @@ It never touches your browser and needs no approval dialog.
 Use `visible` to watch the agent work and step in at any time; `headless` keeps the desktop quiet. Sign in once
 in visible mode and later headless runs reuse the session.
 
+Only the agent uses its profile, so an Edge still holding it (for example one that restarted itself to apply an
+update) is ended at the next `start` or `stop`. With `--profile <dir>` that Edge is left alone and the command
+fails with the process id instead.
+
 ## Pages
 
 ```powershell
