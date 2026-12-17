@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Order wizard (fixture)</title>
+<style>
+  body { font-family: sans-serif; margin: 2rem; }
+  section[hidden] { display: none; }
+  button { margin: .3rem 0; padding: .4rem 1rem; }
+</style>
+</head>
+<body>
+<h1 id="step">Step 1 of 4</h1>
+<p id="status" role="status">Not started</p>
+<section id="s1"><button id="start">Start order</button></section>
+<section id="s2" hidden><button id="check">Check availability</button></section>
+<section id="s3" hidden><button id="confirm">Confirm order</button></section>
+<section id="s4" hidden><button id="finish">Finish</button></section>
+<script>
+  // Steps 1, 3 and 4 answer synchronously; step 2 asks the server, which bench/settle_bench.py delays by ?ms= (80).
+  const show = (from, to, step, status) => {
+    document.getElementById(from).hidden = true;
+    if (to) document.getElementById(to).hidden = false;
+    document.getElementById('step').textContent = step;
+    document.getElementById('status').textContent = status;
+  };
+  document.getElementById('start').onclick = () => show('s1', 's2', 'Step 2 of 4', 'Order started');
+  document.getElementById('check').onclick = async () => {
+    document.getElementById('status').textContent = 'Checking…';
+    try {
+      const answer = await (await fetch('availability' + location.search, { cache: 'no-store' })).json();
+      show('s2', 's3', 'Step 3 of 4', answer.status);
+    } catch {
+      document.getElementById('status').textContent = 'Check failed';
+    }
+  };
+  document.getElementById('confirm').onclick = () => show('s3', 's4', 'Step 4 of 4', 'Order confirmed');
+  document.getElementById('finish').onclick = () => show('s4', null, 'Done', 'Order complete');
+</script>
+</body>
+</html>

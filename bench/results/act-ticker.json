@@ -1,0 +1,1795 @@
+{
+ "mode": "act",
+ "page": "ticker",
+ "ms": 80,
+ "rounds": [
+  {
+   "new": {
+    "openMs": 460.76500008348376,
+    "steps": [
+     {
+      "step": "Add item",
+      "ms": 283.79610006231815,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 284.2566999606788,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 279.3410000158474,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 268.30649992916733,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     }
+    ]
+   },
+   "base": {
+    "openMs": 326.40379993245006,
+    "steps": [
+     {
+      "step": "Add item",
+      "ms": 403.8092000409961,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 407.9349000239745,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 391.6099000489339,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 408.7264999980107,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     }
+    ]
+   }
+  },
+  {
+   "base": {
+    "openMs": 369.9503999669105,
+    "steps": [
+     {
+      "step": "Add item",
+      "ms": 420.1565000694245,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 431.10729998443276,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 425.2670999849215,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 405.88110010139644,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     }
+    ]
+   },
+   "new": {
+    "openMs": 493.4415000025183,
+    "steps": [
+     {
+      "step": "Add item",
+      "ms": 291.99460009112954,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 281.8874000804499,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 279.07649998087436,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 268.17759999539703,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     }
+    ]
+   }
+  },
+  {
+   "new": {
+    "openMs": 450.7784000597894,
+    "steps": [
+     {
+      "step": "Add item",
+      "ms": 279.007300036028,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 284.4269999768585,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 299.3596000596881,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 311.44489999860525,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     }
+    ]
+   },
+   "base": {
+    "openMs": 343.14290003385395,
+    "steps": [
+     {
+      "step": "Add item",
+      "ms": 416.0181999905035,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 389.12020006682724,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 389.3245999934152,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 406.0627000872046,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     }
+    ]
+   }
+  },
+  {
+   "base": {
+    "openMs": 322.1576999640092,
+    "steps": [
+     {
+      "step": "Add item",
+      "ms": 400.14759998302907,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 407.36449998803437,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 391.6775000980124,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 409.8697999725118,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     }
+    ]
+   },
+   "new": {
+    "openMs": 567.1145999804139,
+    "steps": [
+     {
+      "step": "Add item",
+      "ms": 481.99740005657077,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 280.37950000725687,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 266.73009991645813,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 266.4862999226898,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     }
+    ]
+   }
+  },
+  {
+   "new": {
+    "openMs": 465.1900999015197,
+    "steps": [
+     {
+      "step": "Add item",
+      "ms": 292.9247000720352,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 283.6293999571353,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 264.43510001990944,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 285.55269993375987,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     }
+    ]
+   },
+   "base": {
+    "openMs": 354.66359998099506,
+    "steps": [
+     {
+      "step": "Add item",
+      "ms": 436.5341999800876,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 401.1662000557408,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 399.7730000410229,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 445.8001999882981,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     }
+    ]
+   }
+  },
+  {
+   "base": {
+    "openMs": 376.16240000352263,
+    "steps": [
+     {
+      "step": "Add item",
+      "ms": 420.42820004280657,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 410.7552000787109,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 413.8445999706164,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 401.1463000206277,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     }
+    ]
+   },
+   "new": {
+    "openMs": 477.0520000020042,
+    "steps": [
+     {
+      "step": "Add item",
+      "ms": 292.8595000412315,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 282.4770000297576,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 268.29959999304265,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 281.261800089851,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     }
+    ]
+   }
+  },
+  {
+   "new": {
+    "openMs": 460.9724000329152,
+    "steps": [
+     {
+      "step": "Add item",
+      "ms": 318.5815999750048,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 292.9794999072328,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 266.6850999230519,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 265.97720000427216,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     }
+    ]
+   },
+   "base": {
+    "openMs": 372.42460006382316,
+    "steps": [
+     {
+      "step": "Add item",
+      "ms": 417.3154999734834,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 393.27620004769415,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 389.817800023593,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 420.1412999536842,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     }
+    ]
+   }
+  },
+  {
+   "base": {
+    "openMs": 350.50739999860525,
+    "steps": [
+     {
+      "step": "Add item",
+      "ms": 409.84790003858507,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 392.31670007575303,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 407.9225999303162,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 399.97270004823804,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     }
+    ]
+   },
+   "new": {
+    "openMs": 521.8554000603035,
+    "steps": [
+     {
+      "step": "Add item",
+      "ms": 268.5656000394374,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 280.0721999956295,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 280.1055000163615,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 279.74299993366003,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     }
+    ]
+   }
+  },
+  {
+   "new": {
+    "openMs": 458.8048999430612,
+    "steps": [
+     {
+      "step": "Add item",
+      "ms": 276.6933999955654,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 281.0783999739215,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 281.63610002957284,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 269.6470000082627,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     }
+    ]
+   },
+   "base": {
+    "openMs": 335.8600999927148,
+    "steps": [
+     {
+      "step": "Add item",
+      "ms": 417.5137000856921,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 401.8742000916973,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 410.36950005218387,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 407.71209995727986,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     }
+    ]
+   }
+  },
+  {
+   "base": {
+    "openMs": 334.1794000007212,
+    "steps": [
+     {
+      "step": "Add item",
+      "ms": 399.3656999664381,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 388.1571999518201,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 393.4025000780821,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 406.78590000607073,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     }
+    ]
+   },
+   "new": {
+    "openMs": 467.39829995203763,
+    "steps": [
+     {
+      "step": "Add item",
+      "ms": 315.36999996751547,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 253.76550003420562,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 264.32820002082735,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 266.0307999467477,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     }
+    ]
+   }
+  },
+  {
+   "new": {
+    "openMs": 449.3261999450624,
+    "steps": [
+     {
+      "step": "Add item",
+      "ms": 271.6783999931067,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 283.47899997606874,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 266.31320000160486,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 267.0784000074491,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     }
+    ]
+   },
+   "base": {
+    "openMs": 313.5925999376923,
+    "steps": [
+     {
+      "step": "Add item",
+      "ms": 420.87719996925443,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 390.4284000163898,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 411.4391999319196,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 404.8522999510169,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     }
+    ]
+   }
+  },
+  {
+   "base": {
+    "openMs": 310.53380004595965,
+    "steps": [
+     {
+      "step": "Add item",
+      "ms": 406.41089994460344,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 409.7172999754548,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 375.7327999919653,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 411.06449998915195,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     }
+    ]
+   },
+   "new": {
+    "openMs": 501.8396000377834,
+    "steps": [
+     {
+      "step": "Add item",
+      "ms": 291.11180000472814,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 283.8243000442162,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 298.4677000204101,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 312.0102999964729,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     }
+    ]
+   }
+  },
+  {
+   "new": {
+    "openMs": 459.09189991652966,
+    "steps": [
+     {
+      "step": "Add item",
+      "ms": 278.26179994735867,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 265.30289999209344,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 284.5013999613002,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 281.9542000070214,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     }
+    ]
+   },
+   "base": {
+    "openMs": 327.4636999703944,
+    "steps": [
+     {
+      "step": "Add item",
+      "ms": 408.8418000610545,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 418.9601999241859,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 392.27309997659177,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 436.5351999877021,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     }
+    ]
+   }
+  },
+  {
+   "base": {
+    "openMs": 369.4093000376597,
+    "steps": [
+     {
+      "step": "Add item",
+      "ms": 447.41490005981177,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 419.86670007463545,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 424.3303000694141,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 400.79809993039817,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     }
+    ]
+   },
+   "new": {
+    "openMs": 470.44539998751134,
+    "steps": [
+     {
+      "step": "Add item",
+      "ms": 278.83660001680255,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 261.3819999387488,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 273.2303999364376,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 280.1688000326976,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     }
+    ]
+   }
+  },
+  {
+   "new": {
+    "openMs": 441.3483999669552,
+    "steps": [
+     {
+      "step": "Add item",
+      "ms": 271.8763999873772,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 278.06759998202324,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 289.1237000003457,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 277.0652000326663,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     }
+    ]
+   },
+   "base": {
+    "openMs": 323.4140001004562,
+    "steps": [
+     {
+      "step": "Add item",
+      "ms": 410.5162000050768,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 405.23639996536076,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 408.63920003175735,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 416.039300034754,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     }
+    ]
+   }
+  },
+  {
+   "base": {
+    "openMs": 353.46160002518445,
+    "steps": [
+     {
+      "step": "Add item",
+      "ms": 428.06400009430945,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 405.79639992211014,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 409.90239998791367,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 407.05729997716844,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     }
+    ]
+   },
+   "new": {
+    "openMs": 512.81480002217,
+    "steps": [
+     {
+      "step": "Add item",
+      "ms": 292.0648999279365,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 301.11909995321184,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 281.3538000918925,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 281.1294998973608,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     }
+    ]
+   }
+  },
+  {
+   "new": {
+    "openMs": 524.5560000184923,
+    "steps": [
+     {
+      "step": "Add item",
+      "ms": 309.39529999159276,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 309.83639997430146,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 289.86859996803105,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 269.1876000026241,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     }
+    ]
+   },
+   "base": {
+    "openMs": 322.3184000235051,
+    "steps": [
+     {
+      "step": "Add item",
+      "ms": 409.36300007160753,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 403.88829994481057,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 412.02859999611974,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 409.30169995408505,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     }
+    ]
+   }
+  },
+  {
+   "base": {
+    "openMs": 352.47149993665516,
+    "steps": [
+     {
+      "step": "Add item",
+      "ms": 413.3934999117628,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 439.59750002250075,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 403.6931999726221,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 408.64329994656146,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     }
+    ]
+   },
+   "new": {
+    "openMs": 491.1977999145165,
+    "steps": [
+     {
+      "step": "Add item",
+      "ms": 277.32340001966804,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 281.5947000635788,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 279.28340004291385,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 265.9127999795601,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     }
+    ]
+   }
+  },
+  {
+   "new": {
+    "openMs": 437.18360003549606,
+    "steps": [
+     {
+      "step": "Add item",
+      "ms": 275.5639998940751,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 282.29370003100485,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 282.6268000062555,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 282.7853999333456,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     }
+    ]
+   },
+   "base": {
+    "openMs": 343.31060003023595,
+    "steps": [
+     {
+      "step": "Add item",
+      "ms": 408.44529995229095,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 393.1332000065595,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 404.39199993852526,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 391.0066999960691,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     }
+    ]
+   }
+  },
+  {
+   "base": {
+    "openMs": 325.77360002323985,
+    "steps": [
+     {
+      "step": "Add item",
+      "ms": 403.040700010024,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 406.5308999270201,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 390.33600001130253,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 407.3330999817699,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     }
+    ]
+   },
+   "new": {
+    "openMs": 467.2569000395015,
+    "steps": [
+     {
+      "step": "Add item",
+      "ms": 286.47509997244924,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 268.05750001221895,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 279.43809994030744,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 266.1626000190154,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     }
+    ]
+   }
+  },
+  {
+   "new": {
+    "openMs": 440.76979998499155,
+    "steps": [
+     {
+      "step": "Add item",
+      "ms": 299.2043000413105,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 296.3068000972271,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 298.60980005469173,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 264.7207999834791,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     }
+    ]
+   },
+   "base": {
+    "openMs": 415.6640999717638,
+    "steps": [
+     {
+      "step": "Add item",
+      "ms": 402.91230008006096,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 404.28280003834516,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 393.29899998847395,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 409.20839994214475,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     }
+    ]
+   }
+  },
+  {
+   "base": {
+    "openMs": 371.7060999479145,
+    "steps": [
+     {
+      "step": "Add item",
+      "ms": 436.21069996152073,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 395.86619997862726,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 405.38439992815256,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 395.09879995603114,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     }
+    ]
+   },
+   "new": {
+    "openMs": 461.4628000417724,
+    "steps": [
+     {
+      "step": "Add item",
+      "ms": 294.8010000400245,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 283.37089996784925,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 282.56810002494603,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 291.26590001396835,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     }
+    ]
+   }
+  },
+  {
+   "new": {
+    "openMs": 457.96100003644824,
+    "steps": [
+     {
+      "step": "Add item",
+      "ms": 280.7945000240579,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 265.62630000989884,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 284.0377000393346,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 264.6407999563962,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     }
+    ]
+   },
+   "base": {
+    "openMs": 320.09229995310307,
+    "steps": [
+     {
+      "step": "Add item",
+      "ms": 399.50930001214147,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 408.18329993635416,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 390.5005999840796,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 411.6447000997141,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     }
+    ]
+   }
+  },
+  {
+   "base": {
+    "openMs": 349.952100077644,
+    "steps": [
+     {
+      "step": "Add item",
+      "ms": 435.4219000088051,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 390.862200059928,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 392.325000022538,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 405.21480003371835,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     }
+    ]
+   },
+   "new": {
+    "openMs": 456.8618000485003,
+    "steps": [
+     {
+      "step": "Add item",
+      "ms": 276.434600003995,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 283.28719991259277,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 287.56239998620003,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Add item",
+      "ms": 304.833099944517,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     }
+    ]
+   }
+  }
+ ],
+ "summary": {
+  "base": {
+   "pageMs": {
+    "median": 1625.7,
+    "p95": 1683.3,
+    "mean": 1630.8,
+    "n": 24
+   },
+   "correctSteps": 96,
+   "of": 96,
+   "extraObserveCalls": 0,
+   "perStep": {
+    "1 Add item": {
+     "actMs": {
+      "median": 412.0,
+      "p95": 436.5,
+      "mean": 415.5,
+      "n": 24
+     },
+     "correct": 24,
+     "of": 24,
+     "withCatchupMs": {
+      "median": 412.0,
+      "p95": 436.5,
+      "mean": 415.5,
+      "n": 24
+     }
+    },
+    "2 Add item": {
+     "actMs": {
+      "median": 404.8,
+      "p95": 431.1,
+      "mean": 404.8,
+      "n": 24
+     },
+     "correct": 24,
+     "of": 24,
+     "withCatchupMs": {
+      "median": 404.8,
+      "p95": 431.1,
+      "mean": 404.8,
+      "n": 24
+     }
+    },
+    "3 Add item": {
+     "actMs": {
+      "median": 401.7,
+      "p95": 424.3,
+      "mean": 401.1,
+      "n": 24
+     },
+     "correct": 24,
+     "of": 24,
+     "withCatchupMs": {
+      "median": 401.7,
+      "p95": 424.3,
+      "mean": 401.1,
+      "n": 24
+     }
+    },
+    "4 Add item": {
+     "actMs": {
+      "median": 407.5,
+      "p95": 436.5,
+      "mean": 409.4,
+      "n": 24
+     },
+     "correct": 24,
+     "of": 24,
+     "withCatchupMs": {
+      "median": 407.5,
+      "p95": 436.5,
+      "mean": 409.4,
+      "n": 24
+     }
+    }
+   }
+  },
+  "new": {
+   "pageMs": {
+    "median": 1122.2,
+    "p95": 1185.4,
+    "mean": 1134.7,
+    "n": 24
+   },
+   "correctSteps": 96,
+   "of": 96,
+   "extraObserveCalls": 0,
+   "perStep": {
+    "1 Add item": {
+     "actMs": {
+      "median": 285.1,
+      "p95": 318.6,
+      "mean": 295.2,
+      "n": 24
+     },
+     "correct": 24,
+     "of": 24,
+     "withCatchupMs": {
+      "median": 285.1,
+      "p95": 318.6,
+      "mean": 295.2,
+      "n": 24
+     }
+    },
+    "2 Add item": {
+     "actMs": {
+      "median": 282.4,
+      "p95": 301.1,
+      "mean": 281.2,
+      "n": 24
+     },
+     "correct": 24,
+     "of": 24,
+     "withCatchupMs": {
+      "median": 282.4,
+      "p95": 301.1,
+      "mean": 281.2,
+      "n": 24
+     }
+    },
+    "3 Add item": {
+     "actMs": {
+      "median": 280.7,
+      "p95": 298.6,
+      "mean": 280.3,
+      "n": 24
+     },
+     "correct": 24,
+     "of": 24,
+     "withCatchupMs": {
+      "median": 280.7,
+      "p95": 298.6,
+      "mean": 280.3,
+      "n": 24
+     }
+    },
+    "4 Add item": {
+     "actMs": {
+      "median": 273.4,
+      "p95": 311.4,
+      "mean": 278.0,
+      "n": 24
+     },
+     "correct": 24,
+     "of": 24,
+     "withCatchupMs": {
+      "median": 273.4,
+      "p95": 311.4,
+      "mean": 278.0,
+      "n": 24
+     }
+    }
+   }
+  }
+ }
+}

@@ -13,3 +13,19 @@
   NativeAOT client `edgecli-fast`; `observe` drops from about 470 ms to 130 ms per call.
 - Plan runs report System One and escalation token usage (`run.tokens`) and wait for the page to settle first.
 - `bench/compare_luna.py`: plan + System One vs. a Luna-only tool loop on real journeys.
+- `edgecli batch` (also in `edgecli-fast`): NDJSON or a JSON array of commands in one call and one service round
+  trip, one result line per step plus a summary, `--stop-on-error`, `--input <file>`; the tab from `open`,
+  `handover` or `run` fills `--tab` for later steps; `stop`, and `start`/`mode` when they restart Edge, drop it.
+  Five commands take 675 ms instead of 975 ms as five calls.
+- `bench/settle_bench.py`, `bench/batch_bench.py` and local fixture pages, with results in `bench/README.md`.
+
+### Changed
+- `act`, `key`, `scroll`, `upload`, `drag` and plan runs wait for the page's own fetch/XHR requests (up to 2 s)
+  instead of a fixed time, and ignore elements that keep changing on their own (clocks, tickers). With a 300 ms
+  server answer the returned page is correct 96 of 96 times instead of 72; a plain click takes 286 ms instead of
+  410 ms.
+
+### Fixed
+- Tabs in the headless session open in their own window: a hidden background tab ran its timers only about once
+  per second and no animation frames. The session also starts with background throttling disabled (from the next
+  start of the agent's Edge).

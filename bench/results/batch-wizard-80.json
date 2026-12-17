@@ -1,0 +1,370 @@
+{
+  "exe": "C:\\Users\\torstenmahr\\.dotnet\\tools\\edgecli-fast.EXE",
+  "page": "wizard",
+  "ms": 80,
+  "rounds": 25,
+  "warmupDropped": 1,
+  "summary": {
+    "separate": {
+      "ms": {
+        "median": 975.2,
+        "p95": 1053.7,
+        "mean": 988.9,
+        "n": 24
+      },
+      "calls": 5,
+      "correctRounds": 24,
+      "of": 24
+    },
+    "batch": {
+      "ms": {
+        "median": 675.1,
+        "p95": 718.2,
+        "mean": 680.4,
+        "n": 24
+      },
+      "calls": 1,
+      "correctRounds": 24,
+      "of": 24,
+      "serviceMs": {
+        "median": 592.0,
+        "p95": 635,
+        "mean": 594.6,
+        "n": 24
+      }
+    },
+    "savedMs": {
+      "median": 317.2,
+      "p95": 367.5,
+      "mean": 308.5,
+      "n": 24
+    }
+  },
+  "data": [
+    {
+      "separate": {
+        "ms": 3036.866599926725,
+        "calls": 5,
+        "correct": true
+      },
+      "batch": {
+        "ms": 711.8611999321729,
+        "calls": 1,
+        "correct": true,
+        "serviceMs": 624
+      }
+    },
+    {
+      "batch": {
+        "ms": 706.3448999542743,
+        "calls": 1,
+        "correct": true,
+        "serviceMs": 621
+      },
+      "separate": {
+        "ms": 969.7579999919981,
+        "calls": 5,
+        "correct": true
+      }
+    },
+    {
+      "separate": {
+        "ms": 958.0712999450043,
+        "calls": 5,
+        "correct": true
+      },
+      "batch": {
+        "ms": 678.3414999954402,
+        "calls": 1,
+        "correct": true,
+        "serviceMs": 598
+      }
+    },
+    {
+      "batch": {
+        "ms": 663.9210999710485,
+        "calls": 1,
+        "correct": true,
+        "serviceMs": 584
+      },
+      "separate": {
+        "ms": 953.5843998892233,
+        "calls": 5,
+        "correct": true
+      }
+    },
+    {
+      "separate": {
+        "ms": 954.6582001494244,
+        "calls": 5,
+        "correct": true
+      },
+      "batch": {
+        "ms": 666.8595999944955,
+        "calls": 1,
+        "correct": true,
+        "serviceMs": 570
+      }
+    },
+    {
+      "batch": {
+        "ms": 636.1831000540406,
+        "calls": 1,
+        "correct": true,
+        "serviceMs": 554
+      },
+      "separate": {
+        "ms": 952.9143002582714,
+        "calls": 5,
+        "correct": true
+      }
+    },
+    {
+      "separate": {
+        "ms": 1043.3031999273226,
+        "calls": 5,
+        "correct": true
+      },
+      "batch": {
+        "ms": 695.4803999979049,
+        "calls": 1,
+        "correct": true,
+        "serviceMs": 605
+      }
+    },
+    {
+      "batch": {
+        "ms": 796.3847999926656,
+        "calls": 1,
+        "correct": true,
+        "serviceMs": 646
+      },
+      "separate": {
+        "ms": 997.389999916777,
+        "calls": 5,
+        "correct": true
+      }
+    },
+    {
+      "separate": {
+        "ms": 979.5366000616923,
+        "calls": 5,
+        "correct": true
+      },
+      "batch": {
+        "ms": 642.0946000143886,
+        "calls": 1,
+        "correct": true,
+        "serviceMs": 566
+      }
+    },
+    {
+      "batch": {
+        "ms": 668.3881999924779,
+        "calls": 1,
+        "correct": true,
+        "serviceMs": 591
+      },
+      "separate": {
+        "ms": 986.1513001378626,
+        "calls": 5,
+        "correct": true
+      }
+    },
+    {
+      "separate": {
+        "ms": 970.8613000111654,
+        "calls": 5,
+        "correct": true
+      },
+      "batch": {
+        "ms": 650.8129000430927,
+        "calls": 1,
+        "correct": true,
+        "serviceMs": 571
+      }
+    },
+    {
+      "batch": {
+        "ms": 653.9240999845788,
+        "calls": 1,
+        "correct": true,
+        "serviceMs": 571
+      },
+      "separate": {
+        "ms": 1012.363399961032,
+        "calls": 5,
+        "correct": true
+      }
+    },
+    {
+      "separate": {
+        "ms": 996.3883999735117,
+        "calls": 5,
+        "correct": true
+      },
+      "batch": {
+        "ms": 628.8785999640822,
+        "calls": 1,
+        "correct": true,
+        "serviceMs": 550
+      }
+    },
+    {
+      "batch": {
+        "ms": 645.5757999792695,
+        "calls": 1,
+        "correct": true,
+        "serviceMs": 569
+      },
+      "separate": {
+        "ms": 966.2704000947997,
+        "calls": 5,
+        "correct": true
+      }
+    },
+    {
+      "separate": {
+        "ms": 969.2012000596151,
+        "calls": 5,
+        "correct": true
+      },
+      "batch": {
+        "ms": 718.196399975568,
+        "calls": 1,
+        "correct": true,
+        "serviceMs": 635
+      }
+    },
+    {
+      "batch": {
+        "ms": 711.0293000005186,
+        "calls": 1,
+        "correct": true,
+        "serviceMs": 623
+      },
+      "separate": {
+        "ms": 957.3823000537232,
+        "calls": 5,
+        "correct": true
+      }
+    },
+    {
+      "separate": {
+        "ms": 964.8536000167951,
+        "calls": 5,
+        "correct": true
+      },
+      "batch": {
+        "ms": 688.9887000434101,
+        "calls": 1,
+        "correct": true,
+        "serviceMs": 610
+      }
+    },
+    {
+      "batch": {
+        "ms": 698.0304999742657,
+        "calls": 1,
+        "correct": true,
+        "serviceMs": 613
+      },
+      "separate": {
+        "ms": 1053.7112999008968,
+        "calls": 5,
+        "correct": true
+      }
+    },
+    {
+      "separate": {
+        "ms": 993.7479000072926,
+        "calls": 5,
+        "correct": true
+      },
+      "batch": {
+        "ms": 668.0642999708652,
+        "calls": 1,
+        "correct": true,
+        "serviceMs": 586
+      }
+    },
+    {
+      "batch": {
+        "ms": 698.6950000282377,
+        "calls": 1,
+        "correct": true,
+        "serviceMs": 617
+      },
+      "separate": {
+        "ms": 1029.4709999579936,
+        "calls": 5,
+        "correct": true
+      }
+    },
+    {
+      "separate": {
+        "ms": 1018.87569995597,
+        "calls": 5,
+        "correct": true
+      },
+      "batch": {
+        "ms": 666.5820000926033,
+        "calls": 1,
+        "correct": true,
+        "serviceMs": 583
+      }
+    },
+    {
+      "batch": {
+        "ms": 677.057099994272,
+        "calls": 1,
+        "correct": true,
+        "serviceMs": 593
+      },
+      "separate": {
+        "ms": 968.6754000140354,
+        "calls": 5,
+        "correct": true
+      }
+    },
+    {
+      "separate": {
+        "ms": 1068.9484999747947,
+        "calls": 5,
+        "correct": true
+      },
+      "batch": {
+        "ms": 697.06480007153,
+        "calls": 1,
+        "correct": true,
+        "serviceMs": 611
+      }
+    },
+    {
+      "batch": {
+        "ms": 673.2002999633551,
+        "calls": 1,
+        "correct": true,
+        "serviceMs": 591
+      },
+      "separate": {
+        "ms": 954.6604000497609,
+        "calls": 5,
+        "correct": true
+      }
+    },
+    {
+      "separate": {
+        "ms": 1013.0099999951199,
+        "calls": 5,
+        "correct": true
+      },
+      "batch": {
+        "ms": 699.041899992153,
+        "calls": 1,
+        "correct": true,
+        "serviceMs": 613
+      }
+    }
+  ]
+}

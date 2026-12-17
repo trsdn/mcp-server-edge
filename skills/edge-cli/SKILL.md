@@ -13,10 +13,14 @@ Edge (separate profile, never the user's browser). Output is JSON; errors are `{
    Text goes in `--values`; only slot names reach the model. Check `run.outcome` and `run.screen`.
 2. Single action or an unfinished run: `edgecli observe --tab <id> [--filter <text>]`, then
    `edgecli act --tab <id> --n <number> --action click|type|choose|toggle|select [--value ...] --version <v>`.
-   On `stale`, observe again. Never repeat steps that already acted.
+   On `stale`, observe again. Never repeat steps that already acted. The page in the `act` result is taken after
+   the page settled (its requests included, up to 2 s): do not observe again just to check it.
    Also: `key --tab <id> --keys "Enter"` (chords like `Control+A`), `scroll --tab <id> --direction down`,
    `upload --tab <id> --n <number> --file "<path>"`, `drag --tab <id> --from <n> --to <n>`,
    `wait --tab <id> --text "<text>" [--gone]`. Controls inside iframes are included (`inFrame`).
+   Several known commands in a row: pipe them as NDJSON into `edgecli-fast batch --stop-on-error`
+   (`{"command":"act","args":{"n":3,"action":"click"}}` per line); the tab from `open` or `handover` is used by
+   later lines, and `mode` drops it (restarted Edge, new tab ids): take the new id from `edgecli tabs` afterwards.
 3. Sign-in, captcha or unclear page: `edgecli handover --tab <id> --message "<what the user should do>"`, tell the
    user, wait, then observe again. `edgecli mode headless` hides the window afterwards.
 

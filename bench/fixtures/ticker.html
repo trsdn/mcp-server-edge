@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ticker (fixture)</title>
+</head>
+<body>
+<h1>Ticker</h1>
+<p id="clock" aria-live="off">0</p>
+<p id="count" role="status">Items: 0</p>
+<button id="add">Add item</button>
+<ul id="items"></ul>
+<script>
+  // A page that never stops changing: the clock ticks every 20 ms. "Add item" answers synchronously.
+  let ticks = 0;
+  setInterval(() => { document.getElementById('clock').textContent = String(++ticks); }, 20);
+  let count = 0;
+  document.getElementById('add').onclick = () => {
+    const item = document.createElement('li');
+    item.textContent = 'Item ' + (++count);
+    document.getElementById('items').append(item);
+    document.getElementById('count').textContent = 'Items: ' + count;
+  };
+</script>
+</body>
+</html>
