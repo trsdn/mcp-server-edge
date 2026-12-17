@@ -9,7 +9,7 @@ namespace EdgeMcp.CLI;
 /// <summary>The edgecli commands, run either in this process or inside the background service.</summary>
 internal static class CliApp
 {
-    public static async Task<int> RunAsync(string[] args, TextWriter output, CancellationToken token)
+    public static async Task<int> RunAsync(string[] args, TextWriter output, TextReader? stdin, CancellationToken token)
     {
         var jsonOptions = new JsonSerializerOptions(JsonSerializerDefaults.Web)
         {
@@ -20,44 +20,8 @@ internal static class CliApp
         {
             var input = new CliArgs(args.Skip(1));
             jsonOptions.WriteIndented = input.HasFlag("--pretty");
-            object result = command switch
-            {
-                "start" => await EdgeService.StartAsync(input.HasFlag("--visible") ? true : input.HasFlag("--headless") ? false : null,
-                    input.GetOption("--profile"), token),
-                "stop" => await EdgeService.StopAsync(token),
-                "status" => EdgeService.Status(),
-                "mode" => await EdgeService.SetModeAsync(input.GetPositionals() is [var mode, ..] ? mode
-                    : throw new ArgumentException("Usage: edgecli mode visible|headless"), token),
-                "handover" => await EdgeService.HandoverAsync(input.GetOption("--tab"), input.GetOption("--url"),
-                    input.GetOption("--message"), token),
-                "tabs" => await EdgeService.TabsAsync(input.GetOption("--browser"), input.GetOption("--cdp"), token),
-                "open" => await EdgeService.OpenAsync(input.RequireOption("--url"), input.GetOption("--browser"), input.GetOption("--cdp"), token),
-                "navigate" => await EdgeService.NavigateAsync(input.RequireOption("--tab"), input.RequireOption("--url"),
-                    input.GetOption("--browser"), input.GetOption("--cdp"), token),
-                "close" => await EdgeService.CloseAsync(input.RequireOption("--tab"), input.GetOption("--browser"), input.GetOption("--cdp"), token),
-                "observe" => await EdgeService.ObserveAsync(input.RequireOption("--tab"), input.GetOption("--filter"),
-                    Int(input, "--limit", 0), input.GetOption("--browser"), input.GetOption("--cdp"), token),
-                "act" => await EdgeService.ActAsync(input.RequireOption("--tab"), Int(input, "--n", 0), input.RequireOption("--action"),
-                    input.GetOption("--value"), input.GetOption("--version"), input.GetOption("--browser"), input.GetOption("--cdp"), token),
-                "run" => await RunAsync(input, token),
-                "key" => await EdgeService.KeyAsync(input.RequireOption("--tab"), input.RequireOption("--keys"), OptInt(input, "--n"),
-                    input.GetOption("--version"), input.GetOption("--browser"), input.GetOption("--cdp"), token),
-                "scroll" => await EdgeService.ScrollAsync(input.RequireOption("--tab"), input.GetOption("--direction") ?? "down",
-                    Int(input, "--amount", 600), OptInt(input, "--n"), input.GetOption("--browser"), input.GetOption("--cdp"), token),
-                "upload" => await EdgeService.UploadAsync(input.RequireOption("--tab"), Int(input, "--n", 0),
-                    input.RequireOption("--file").Split('|', StringSplitOptions.RemoveEmptyEntries), input.GetOption("--version"),
-                    input.GetOption("--browser"), input.GetOption("--cdp"), token),
-                "drag" => await EdgeService.DragAsync(input.RequireOption("--tab"), Int(input, "--from", 0), Int(input, "--to", 0),
-                    input.GetOption("--version"), input.GetOption("--browser"), input.GetOption("--cdp"), token),
-                "wait" => await EdgeService.WaitAsync(input.RequireOption("--tab"), input.RequireOption("--text"), input.HasFlag("--gone"),
-                    Int(input, "--timeout", 10_000), input.GetOption("--browser"), input.GetOption("--cdp"), token),
-                "screenshot" => await EdgeService.ScreenshotAsync(input.RequireOption("--tab"), input.GetOption("--path"),
-                    input.GetOption("--browser"), input.GetOption("--cdp"), token),
-                "decision" => DecisionConfiguration.RunCommand(input, null, Environment.CurrentDirectory),
-                _ => throw new ArgumentException($"Unknown command '{command}'. Run edgecli help.")
-            };
-
-            output.WriteLine(JsonSerializer.Serialize(result, jsonOptions));
+            if (command == "batch") return await BatchRunner.RunAsync(input, stdin, output, ExecuteAsync, jsonOptions, token);
+            output.WriteLine(JsonSerializer.Serialize(await ExecuteAsync(command, input, token), jsonOptions));
             return 0;
         }
         catch (Exception ex) when (ex is not OutOfMemoryException)
@@ -66,6 +30,45 @@ internal static class CliApp
             return 1;
         }
     }
+
+    /// <summary>One command's result; batch steps call it the same way a single command does.</summary>
+    private static async Task<object> ExecuteAsync(string command, CliArgs input, CancellationToken token) =>
+        command switch
+        {
+            "start" => await EdgeService.StartAsync(input.HasFlag("--visible") ? true : input.HasFlag("--headless") ? false : null,
+                input.GetOption("--profile"), token),
+            "stop" => await EdgeService.StopAsync(token),
+            "status" => EdgeService.Status(),
+            "mode" => await EdgeService.SetModeAsync(input.GetPositionals() is [var mode, ..] ? mode
+                : throw new ArgumentException("Usage: edgecli mode visible|headless"), token),
+            "handover" => await EdgeService.HandoverAsync(input.GetOption("--tab"), input.GetOption("--url"),
+                input.GetOption("--message"), token),
+            "tabs" => await EdgeService.TabsAsync(input.GetOption("--browser"), input.GetOption("--cdp"), token),
+            "open" => await EdgeService.OpenAsync(input.RequireOption("--url"), input.GetOption("--browser"), input.GetOption("--cdp"), token),
+            "navigate" => await EdgeService.NavigateAsync(input.RequireOption("--tab"), input.RequireOption("--url"),
+                input.GetOption("--browser"), input.GetOption("--cdp"), token),
+            "close" => await EdgeService.CloseAsync(input.RequireOption("--tab"), input.GetOption("--browser"), input.GetOption("--cdp"), token),
+            "observe" => await EdgeService.ObserveAsync(input.RequireOption("--tab"), input.GetOption("--filter"),
+                Int(input, "--limit", 0), input.GetOption("--browser"), input.GetOption("--cdp"), token),
+            "act" => await EdgeService.ActAsync(input.RequireOption("--tab"), Int(input, "--n", 0), input.RequireOption("--action"),
+                input.GetOption("--value"), input.GetOption("--version"), input.GetOption("--browser"), input.GetOption("--cdp"), token),
+            "run" => await RunAsync(input, token),
+            "key" => await EdgeService.KeyAsync(input.RequireOption("--tab"), input.RequireOption("--keys"), OptInt(input, "--n"),
+                input.GetOption("--version"), input.GetOption("--browser"), input.GetOption("--cdp"), token),
+            "scroll" => await EdgeService.ScrollAsync(input.RequireOption("--tab"), input.GetOption("--direction") ?? "down",
+                Int(input, "--amount", 600), OptInt(input, "--n"), input.GetOption("--browser"), input.GetOption("--cdp"), token),
+            "upload" => await EdgeService.UploadAsync(input.RequireOption("--tab"), Int(input, "--n", 0),
+                input.RequireOption("--file").Split('|', StringSplitOptions.RemoveEmptyEntries), input.GetOption("--version"),
+                input.GetOption("--browser"), input.GetOption("--cdp"), token),
+            "drag" => await EdgeService.DragAsync(input.RequireOption("--tab"), Int(input, "--from", 0), Int(input, "--to", 0),
+                input.GetOption("--version"), input.GetOption("--browser"), input.GetOption("--cdp"), token),
+            "wait" => await EdgeService.WaitAsync(input.RequireOption("--tab"), input.RequireOption("--text"), input.HasFlag("--gone"),
+                Int(input, "--timeout", 10_000), input.GetOption("--browser"), input.GetOption("--cdp"), token),
+            "screenshot" => await EdgeService.ScreenshotAsync(input.RequireOption("--tab"), input.GetOption("--path"),
+                input.GetOption("--browser"), input.GetOption("--cdp"), token),
+            "decision" => DecisionConfiguration.RunCommand(input, null, Environment.CurrentDirectory),
+            _ => throw new ArgumentException($"Unknown command '{command}'. Run edgecli help.")
+        };
 
     private static int Int(CliArgs input, string name, int fallback) =>
         input.TryGetOption(name, out var text) ? int.Parse(text, CultureInfo.InvariantCulture) : fallback;
@@ -102,7 +105,8 @@ internal static class CliApp
 
             Pages:
               tabs                                              list tabs
-              open --url <address>                              new background tab; returns its controls
+              open --url <address>                              new tab (own window in the headless session, so
+                                                                its timers run at full speed); returns its controls
               navigate --tab <id> --url <address>
               close --tab <id>
               observe --tab <id> [--filter <text>] [--limit <n>]
@@ -123,6 +127,15 @@ internal static class CliApp
                   [--values '{"slot":"text"}'] [--close-tab] [--escalate auto|none|<model>] [--model ms11|luna]
                   [--threshold 0.5..1] [--max-steps n] --allow-cloud
                 Only slot names reach the model, never the values. Unfinished runs keep their tab for handover.
+
+            Batch (several commands in one call and one service round trip):
+              batch [--input <file>|-] [--stop-on-error]        NDJSON or a JSON array of {"command":"act","args":{"n":3,
+                                                                "action":"click"}} (args: options without "--", true for
+                                                                a flag, or an array of raw tokens); piped when no --input.
+                One line per step {"index","command","success","result"|"error","errorType","elapsedMs"}, then
+                {"summary":{...}}. The tab from open/handover/run fills --tab for later steps that leave it out;
+                stop, and start/mode when they restart Edge, drop it (page ids change).
+                Any invalid line rejects the whole batch before anything runs; exit code 1 when a step failed.
 
             Decisions: decision status|enable|disable|reset|set ...  (EDGEMCP_DECISIONS=on|off overrides)
             Other browsers: --browser edge|chrome|... uses that browser's remote debugging (edge://inspect),

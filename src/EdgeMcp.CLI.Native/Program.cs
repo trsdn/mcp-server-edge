@@ -29,14 +29,15 @@ internal static class Program
             // Not installed by the install script: fall through to the managed CLI on PATH.
         }
 
-        if (version is not null && Forwardable(args) && await TryForwardAsync(DaemonProtocol.PipeName(version), args) is { } reply)
+        var piped = DaemonProtocol.ReadsStandardInput(args, Console.IsInputRedirected) ? DaemonProtocol.ReadStandardInput() : null;
+        if (version is not null && Forwardable(args) && await TryForwardAsync(DaemonProtocol.PipeName(version), args, piped) is { } reply)
         {
             using var stdout = Console.OpenStandardOutput();
             await stdout.WriteAsync(Encoding.UTF8.GetBytes(reply.Output));
             return reply.Exit;
         }
 
-        return RunManaged(managed ?? "edgecli", args);
+        return RunManaged(managed ?? "edgecli", args, piped);
     }
 
     private static bool Forwardable(string[] args) =>
@@ -44,14 +45,14 @@ internal static class Program
         && args[0].ToLowerInvariant() is not ("serve" or "help" or "--help" or "-h" or "version" or "--version" or "-v" or "decision")
         && !string.Equals(Environment.GetEnvironmentVariable("EDGEMCP_DAEMON"), "off", StringComparison.OrdinalIgnoreCase);
 
-    private static async Task<(int Exit, string Output)?> TryForwardAsync(string pipeName, string[] args)
+    private static async Task<(int Exit, string Output)?> TryForwardAsync(string pipeName, string[] args, string? input)
     {
         try
         {
             await using var pipe = new NamedPipeClientStream(".", pipeName, PipeDirection.InOut,
                 PipeOptions.Asynchronous | PipeOptions.CurrentUserOnly);
             await pipe.ConnectAsync(100);
-            await pipe.WriteAsync(Request(args));
+            await pipe.WriteAsync(Request(args, input));
             await pipe.FlushAsync();
             using var reader = new StreamReader(pipe, Encoding.UTF8);
             var line = await reader.ReadLineAsync();
@@ -67,7 +68,7 @@ internal static class Program
         }
     }
 
-    private static byte[] Request(string[] args)
+    private static byte[] Request(string[] args, string? input)
     {
         using var buffer = new MemoryStream();
         using (var json = new Utf8JsonWriter(buffer))
@@ -80,6 +81,7 @@ internal static class Program
             json.WriteStartObject("Env");
             foreach (var (key, value) in DaemonProtocol.RelevantEnvironment()) json.WriteString(key, value);
             json.WriteEndObject();
+            if (input is not null) json.WriteString("Input", input);
             json.WriteEndObject();
         }
 
@@ -87,14 +89,27 @@ internal static class Program
         return buffer.ToArray();
     }
 
-    private static int RunManaged(string managed, string[] args)
+    private static int RunManaged(string managed, string[] args, string? input)
     {
         var start = new ProcessStartInfo(managed) { UseShellExecute = false };
         foreach (var arg in args) start.ArgumentList.Add(arg);
+        if (input is not null)
+        {
+            // Standard input is already consumed, so the managed CLI gets the same text through a pipe.
+            start.RedirectStandardInput = true;
+            start.StandardInputEncoding = new UTF8Encoding(false);
+        }
+
         try
         {
             using var process = Process.Start(start);
             if (process is null) return 1;
+            if (input is not null)
+            {
+                process.StandardInput.Write(input);
+                process.StandardInput.Close();
+            }
+
             process.WaitForExit();
             return process.ExitCode;
         }

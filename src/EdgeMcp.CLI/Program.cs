@@ -21,10 +21,12 @@ Console.CancelKeyPress += (_, e) =>
     cancel.Cancel();
 };
 
-if (Daemon.ShouldForward(args) && await Daemon.TryForwardAsync(args, cancel.Token) is { } forwarded)
+// The service has no console, so a batch's piped commands travel with the request; read once, used either way.
+var piped = DaemonProtocol.ReadsStandardInput(args, Console.IsInputRedirected) ? DaemonProtocol.ReadStandardInput() : null;
+if (Daemon.ShouldForward(args) && await Daemon.TryForwardAsync(args, piped, cancel.Token) is { } forwarded)
 {
     Console.Write(forwarded.Output);
     return forwarded.ExitCode;
 }
 
-return await CliApp.RunAsync(args, Console.Out, cancel.Token);
+return await CliApp.RunAsync(args, Console.Out, piped is null ? null : new StringReader(piped), cancel.Token);

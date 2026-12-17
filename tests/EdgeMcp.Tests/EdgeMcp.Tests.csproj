@@ -18,6 +18,8 @@
     <Using Include="Xunit" />
     <ProjectReference Include="..\..\src\EdgeMcp.Core\EdgeMcp.Core.csproj" />
     <Compile Include="..\..\src\EdgeMcp.CLI\DaemonProtocol.cs" Link="DaemonProtocol.cs" />
+    <Compile Include="..\..\src\EdgeMcp.CLI\BatchRunner.cs" Link="BatchRunner.cs" />
+    <Compile Include="..\..\src\EdgeMcp.CLI\CliArgs.cs" Link="CliArgs.cs" />
   </ItemGroup>
 
 </Project>
