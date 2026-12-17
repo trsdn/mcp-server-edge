@@ -13,6 +13,14 @@ namespace EdgeMcp.Core;
 /// </summary>
 internal static class EdgeService
 {
+    // Settling after single commands: a click has 150 ms to show an effect, typing 50 ms; then 30 ms without a change.
+    // Fetch and XHR requests the action started may take up to 2 s.
+    private const int ClickGraceMs = 150;
+    private const int ValueGraceMs = 50;
+    private const int QuietMs = 30;
+    private const int NoisyPageMs = 250;
+    private const int RequestsMs = 2000;
+
     private static readonly Dictionary<string, string> ActionVerbs = new(StringComparer.OrdinalIgnoreCase)
     {
         ["click"] = "invoke",
@@ -95,7 +103,8 @@ internal static class EdgeService
     {
         ValidateUrl(url);
         var connection = await ConnectAsync(browser, cdp, cancellationToken);
-        var created = await connection.SendAsync("Target.createTarget", new { url, background = true }, cancellationToken: cancellationToken);
+        var created = await connection.SendAsync("Target.createTarget", OwnBrowser.NewTab(url, OwnHeadless(browser, cdp), front: false),
+            cancellationToken: cancellationToken);
         var tab = created.GetProperty("targetId").GetString()!;
         var driver = await WebDriver.AttachAsync(connection, tab, cancellationToken);
         try
@@ -168,7 +177,7 @@ internal static class EdgeService
             var control = observation.Controls[number - 1];
             var result = await driver.ActAsync(control, verb, value, cancellationToken);
             if (result is null) return new { acted = false, stale = true, message = "The control is gone; observe again." };
-            await Task.Delay(150, cancellationToken);
+            await SettleAsync(driver, verb == "invoke" ? ClickGraceMs : ValueGraceMs, cancellationToken);
             await driver.WaitForNavigationAsync(cancellationToken);
             var after = await driver.ObserveAsync(cancellationToken);
             return new
@@ -200,10 +209,8 @@ internal static class EdgeService
         var targetId = tab;
         if (url is not null)
         {
-            // In headless mode a background tab; in visible mode the user watches it in front.
-            var visible = JsonSerializer.SerializeToElement(OwnBrowser.Status()).GetProperty("mode").GetString() == "visible"
-                && browser is null && cdp is null;
-            var created = await connection.SendAsync("Target.createTarget", new { url, background = !visible },
+            // In visible mode the user watches the run in front.
+            var created = await connection.SendAsync("Target.createTarget", OwnBrowser.NewTab(url, OwnHeadless(browser, cdp), front: true),
                 cancellationToken: cancellationToken);
             targetId = created.GetProperty("targetId").GetString()!;
         }
@@ -297,8 +304,9 @@ internal static class EdgeService
             var current = Version(observation);
             if (version is not null && !string.Equals(version, current, StringComparison.Ordinal))
                 return new { acted = false, stale = true, version = current, message = "The page changed since that observation; observe again." };
+            await driver.WatchAsync(cancellationToken);
             var result = await work(driver, observation.Controls);
-            await Task.Delay(150, cancellationToken);
+            await SettleAsync(driver, ClickGraceMs, cancellationToken);
             var after = await driver.ObserveAsync(cancellationToken);
             return new { acted = true, result, page = new { title = after.Title, texts = after.Texts, version = Version(after) } };
         }
@@ -306,6 +314,18 @@ internal static class EdgeService
         {
             await driver.DetachAsync();
         }
+    }
+
+    /// <summary>
+    /// Waits for the page to stop changing after an action (see <see cref="WebDriver.WaitQuietAsync"/>); when it
+    /// cannot tell, waits the rest of the fixed time the commands used before.
+    /// </summary>
+    private static async Task SettleAsync(WebDriver driver, int graceMs, CancellationToken cancellationToken)
+    {
+        var timer = System.Diagnostics.Stopwatch.StartNew();
+        if (await driver.WaitQuietAsync(graceMs, QuietMs, graceMs + NoisyPageMs, RequestsMs, cancellationToken)) return;
+        var left = ClickGraceMs - (int)timer.ElapsedMilliseconds;
+        if (left > 0) await Task.Delay(left, cancellationToken);
     }
 
     private static RunLoop.Control Pick(IReadOnlyList<RunLoop.Control> controls, int number) =>
@@ -368,6 +388,9 @@ internal static class EdgeService
             controls = limit > 0 ? list.Take(limit).ToList() : list
         };
     }
+
+    private static bool? OwnHeadless(string? browser, string? cdp) =>
+        BrowserEndpoints.IsOwn(browser, cdp) ? OwnBrowser.RunningHeadless : null;
 
     private static async Task<CdpConnection> ConnectAsync(string? browser, string? cdp, CancellationToken cancellationToken) =>
         await BrowserEndpoints.ConnectAsync(await BrowserEndpoints.ResolveAsync(browser, cdp, null, cancellationToken), cancellationToken);

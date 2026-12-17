@@ -19,6 +19,9 @@ internal static partial class RunLoop
     internal const int MaxValueSlots = 5;
     private const int MaxRedecisions = 2;
 
+    /// <summary>How long past the grace a page may keep changing before settling falls back to comparing observations.</summary>
+    private const int NoisyPageMs = 250;
+
     internal sealed record Control(ControlSummary Element, long WindowHandle);
 
     internal sealed record Observation(string Title, IReadOnlyList<Control> Controls, IReadOnlyList<string> Texts)
@@ -32,6 +35,14 @@ internal static partial class RunLoop
 
         /// <summary>Re-resolves the element uniquely and acts on it; returns null if it cannot be found again.</summary>
         Task<object?> ActAsync(Control control, string verb, string? value, CancellationToken cancellationToken);
+
+        /// <summary>
+        /// Waits until the UI stops changing after the last action: no change for quietMs once one was seen, or
+        /// none at all within graceMs, and no fetch or XHR request started since still running. Returns false when
+        /// it cannot tell (navigation, still changing at capMs, requests still running at busyCapMs); the caller
+        /// then compares observations.
+        /// </summary>
+        Task<bool> WaitQuietAsync(int graceMs, int quietMs, int capMs, int busyCapMs, CancellationToken cancellationToken);
     }
 
     internal sealed record Settings(
@@ -41,7 +52,8 @@ internal static partial class RunLoop
         double Threshold = 0.75,
         int SettleTimeoutMs = 2000,
         int SettlePollMs = 50,
-        IReadOnlyList<string>? Steps = null);
+        IReadOnlyList<string>? Steps = null,
+        int SettleQuietMs = 30);
 
     internal sealed record Option(string Id, string Label, Control Control, string Verb, string? Slot);
 
@@ -421,15 +433,23 @@ internal static partial class RunLoop
         });
 
     /// <summary>
-    /// Waits until the UI has finished reacting to an action. Typing and toggling rarely change the
-    /// control table, so one observation suffices; the stale check before the next action still
-    /// catches a late change. Clicks usually change the screen: wait for the change to appear, then
-    /// for two consecutive observations to agree.
+    /// Waits until the UI has finished reacting to an action. The driver first waits in the page for DOM changes
+    /// to stop: a click gets as long as the polling below to show an effect (three polls), typing and toggling
+    /// and a freshly opened page one poll. One observation then gives the signature. When the page cannot tell
+    /// (navigation, constant change), observations are compared instead: typing and toggling rarely change the
+    /// control table, so one observation suffices; the stale check before the next action still catches a late
+    /// change. Clicks usually change the screen: wait for the change to appear, then for two consecutive
+    /// observations to agree.
     /// </summary>
     private static async Task<Observation> SettleAsync(
         IDriver driver, string before, string verb, Settings settings, CancellationToken cancellationToken)
     {
         var timer = Stopwatch.StartNew();
+        var grace = verb == "invoke" && before.Length > 0 ? settings.SettlePollMs * 3 : settings.SettlePollMs;
+        var cap = Math.Min(settings.SettleTimeoutMs, grace + NoisyPageMs);
+        if (await driver.WaitQuietAsync(grace, settings.SettleQuietMs, cap, settings.SettleTimeoutMs, cancellationToken))
+            return await driver.ObserveAsync(cancellationToken);
+
         await Task.Delay(settings.SettlePollMs, cancellationToken);
         var current = await driver.ObserveAsync(cancellationToken);
         if (current.Signature == before)

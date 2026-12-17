@@ -72,6 +72,32 @@ internal static class OwnBrowser
         return Describe(endpoint, state, started);
     }
 
+    /// <summary>True while the own session runs headless, false while it is visible, null when it is not running.</summary>
+    public static bool? RunningHeadless
+    {
+        get
+        {
+            var current = ReadState();
+            return current is not null && IsAlive(current) ? !current.Visible : null;
+        }
+    }
+
+    /// <summary>
+    /// Target.createTarget parameters for a new agent tab. A tab behind another one is hidden, and Chromium then runs
+    /// its timers about once per second and no animation frames at all. In the own headless session every tab
+    /// therefore gets its own window, which nobody sees. Visible mode and other browsers keep tabs, so no window
+    /// pops up on the user's desktop.
+    /// </summary>
+    /// <param name="url">The address to open.</param>
+    /// <param name="headless">true for the own headless session, false for its visible mode, null for another browser.</param>
+    /// <param name="front">In visible mode, put the tab in front (the user watches a run).</param>
+    public static object NewTab(string url, bool? headless, bool front) => headless switch
+    {
+        true => new { url, newWindow = true, background = true },
+        false when front => new { url, background = false },
+        _ => (object)new { url, background = true }
+    };
+
     public static object Status()
     {
         var current = ReadState();
@@ -143,7 +169,7 @@ internal static class OwnBrowser
                 .Where(t => t.GetProperty("type").GetString() == "page" && t.GetProperty("url").GetString() == "about:blank")
                 .Select(t => t.GetProperty("targetId").GetString()).ToArray();
             foreach (var url in reopen)
-                await connection.SendAsync("Target.createTarget", new { url, background = !visible }, cancellationToken: cancellationToken);
+                await connection.SendAsync("Target.createTarget", NewTab(url, !visible, front: true), cancellationToken: cancellationToken);
             // The start page is not needed once the previous pages are back.
             foreach (var targetId in blank)
                 await connection.SendAsync("Target.closeTarget", new { targetId }, cancellationToken: cancellationToken);
@@ -184,6 +210,8 @@ internal static class OwnBrowser
         foreach (var argument in new[]
         {
             "--remote-debugging-port=0", $"--user-data-dir={profile}", "--no-first-run", "--no-default-browser-check",
+            // Tabs that are still hidden (visible mode, links opening a new tab) keep their timers at full speed.
+            "--disable-background-timer-throttling", "--disable-renderer-backgrounding", "--disable-backgrounding-occluded-windows",
             visible ? "--new-window" : "--headless=new", "about:blank"
         })
         {
