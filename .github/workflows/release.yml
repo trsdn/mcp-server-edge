@@ -1,0 +1,306 @@
+name: Release
+
+# Publishes the EdgeMcp tool packages and creates the matching GitHub release.
+#
+# Published packages (both share one version):
+#   EdgeMcp.CLI        - .NET tool (`edgecli`)
+#   EdgeMcp.McpServer  - .NET tool + MCP server (`mcp-edge`)
+#
+# EdgeMcp.Core is not published: it ships inside both tool packages. edgecli-fast (NativeAOT) is
+# attached to the GitHub release; scripts/install-local.ps1 installs it next to edgecli.
+#
+# Trigger: workflow_dispatch with a version bump (major/minor/patch) or an explicit version.
+# The version is derived from the latest git tag, the quality gate from ci.yml has to pass,
+# then the tag is created, the packages are pushed and the GitHub release is published.
+#
+# Optional GitHub secret:
+#   NUGET_USER - the NuGet.org *username* (profile name, not the email address).
+#                Authentication is OIDC / Trusted Publishing, so there is no API key. The Trusted
+#                Publisher policy for this repository must exist on nuget.org first. Without the
+#                secret the NuGet push is skipped and the release carries the packages only.
+
+on:
+  workflow_dispatch:
+    inputs:
+      version_bump:
+        description: 'Version bump type (ignored when a custom version is given)'
+        required: true
+        type: choice
+        default: 'patch'
+        options:
+          - major
+          - minor
+          - patch
+      custom_version:
+        description: 'Custom version (e.g. 1.2.3, overrides version_bump)'
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+env:
+  DOTNET_NOLOGO: true
+  DOTNET_SKIP_FIRST_TIME_EXPERIENCE: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+
+jobs:
+  version:
+    name: Calculate Version
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.calculate_version.outputs.version }}
+      tag: ${{ steps.calculate_version.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Calculate version
+        id: calculate_version
+        env:
+          CUSTOM_VERSION: ${{ inputs.custom_version }}
+          VERSION_BUMP: ${{ inputs.version_bump }}
+        run: |
+          if [ -n "$CUSTOM_VERSION" ]; then
+            VERSION="$CUSTOM_VERSION"
+            echo "Using custom version: ${VERSION}"
+          else
+            LATEST_TAG=$(git describe --tags --abbrev=0 2>/dev/null || echo "v0.0.0")
+            echo "Latest tag: ${LATEST_TAG}"
+            CURRENT_VERSION="${LATEST_TAG#v}"
+            IFS='.' read -r MAJOR MINOR PATCH <<< "$CURRENT_VERSION"
+            case "$VERSION_BUMP" in
+              major) MAJOR=$((MAJOR + 1)); MINOR=0; PATCH=0 ;;
+              minor) MINOR=$((MINOR + 1)); PATCH=0 ;;
+              patch) PATCH=$((PATCH + 1)) ;;
+            esac
+            VERSION="${MAJOR}.${MINOR}.${PATCH}"
+          fi
+
+          if ! echo "$VERSION" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$'; then
+            echo "::error::Invalid version '$VERSION' (expected MAJOR.MINOR.PATCH)"
+            exit 1
+          fi
+
+          TAG="v${VERSION}"
+          if git rev-parse "$TAG" >/dev/null 2>&1; then
+            echo "::error::Tag $TAG already exists"
+            exit 1
+          fi
+
+          echo "New version: ${VERSION}"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+
+  build:
+    name: Test, pack and publish edgecli-fast
+    needs: [version]
+    runs-on: windows-latest
+    env:
+      VERSION: ${{ needs.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+
+      - name: Restore
+        run: dotnet restore EdgeMcp.sln
+
+      - name: Build
+        run: >
+          dotnet build EdgeMcp.sln --no-restore --configuration Release
+          -p:Version=${{ env.VERSION }}
+          -p:AssemblyVersion=${{ env.VERSION }}.0
+          -p:FileVersion=${{ env.VERSION }}.0
+
+      - name: Test
+        run: dotnet test EdgeMcp.sln --no-build --configuration Release --logger "trx;LogFileName=test-results.trx" --results-directory artifacts/test-results
+
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-test-results
+          path: artifacts/test-results
+          if-no-files-found: ignore
+
+      - name: Pack
+        shell: pwsh
+        run: |
+          foreach ($project in "src/EdgeMcp.CLI/EdgeMcp.CLI.csproj", "src/EdgeMcp.McpServer/EdgeMcp.McpServer.csproj") {
+            dotnet pack $project --configuration Release --no-build --output ./nupkg -p:Version=$env:VERSION
+            if ($LASTEXITCODE -ne 0) { throw "dotnet pack failed for $project" }
+          }
+
+      # Guards both directions: every intended package must exist, and nothing else may.
+      - name: Verify packaged output
+        shell: pwsh
+        run: |
+          $expected = @("EdgeMcp.CLI", "EdgeMcp.McpServer")
+          foreach ($id in $expected) {
+            $file = "./nupkg/$id.$env:VERSION.nupkg"
+            if (-not (Test-Path $file)) { throw "Missing package: $file" }
+            Write-Output "OK $file"
+          }
+          $actual = @(Get-ChildItem ./nupkg -Filter *.nupkg | ForEach-Object { $_.Name })
+          if ($actual.Count -ne $expected.Count) { throw "Unexpected packages in ./nupkg: $($actual -join ', ')" }
+
+      - name: Publish edgecli-fast (NativeAOT)
+        run: >
+          dotnet publish src/EdgeMcp.CLI.Native/EdgeMcp.CLI.Native.csproj --configuration Release -r win-x64
+          --output ./native -p:Version=${{ env.VERSION }}
+
+      - name: Upload release files
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-files
+          path: |
+            nupkg/*.nupkg
+            native/edgecli-fast.exe
+          if-no-files-found: error
+
+  create-tag:
+    name: Create Git Tag
+    needs: [version, build]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Create and push tag
+        env:
+          TAG: ${{ needs.version.outputs.tag }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git tag -a "$TAG" -m "Release $TAG"
+          git push origin "$TAG"
+
+  publish-nuget:
+    name: Publish to NuGet.org
+    needs: [version, create-tag]
+    runs-on: windows-latest
+    permissions:
+      contents: read
+      id-token: write # required for the NuGet OIDC login
+    outputs:
+      published: ${{ steps.check.outputs.published }}
+    env:
+      VERSION: ${{ needs.version.outputs.version }}
+      NUGET_USER: ${{ secrets.NUGET_USER }}
+    steps:
+      - name: Check NuGet configuration
+        id: check
+        shell: pwsh
+        run: |
+          if ($env:NUGET_USER) {
+            "published=true" >> $env:GITHUB_OUTPUT
+          } else {
+            Write-Output "::warning::NUGET_USER is not set - skipping NuGet.org. The GitHub release still carries the packages."
+            "published=false" >> $env:GITHUB_OUTPUT
+          }
+
+      - name: Setup .NET
+        if: steps.check.outputs.published == 'true'
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 9.0.x
+
+      - name: Download packages
+        if: steps.check.outputs.published == 'true'
+        uses: actions/download-artifact@v4
+        with:
+          name: release-files
+          path: release
+
+      - name: NuGet login (OIDC)
+        if: steps.check.outputs.published == 'true'
+        id: nuget-login
+        uses: NuGet/login@v1
+        with:
+          user: ${{ secrets.NUGET_USER }}
+
+      - name: Push packages
+        if: steps.check.outputs.published == 'true'
+        shell: pwsh
+        env:
+          NUGET_API_KEY: ${{ steps.nuget-login.outputs.NUGET_API_KEY }}
+        run: |
+          foreach ($id in "EdgeMcp.CLI", "EdgeMcp.McpServer") {
+            $file = "release/nupkg/$id.$env:VERSION.nupkg"
+            if (-not (Test-Path $file)) { throw "Missing package: $file" }
+            dotnet nuget push $file --api-key $env:NUGET_API_KEY --source https://api.nuget.org/v3/index.json --skip-duplicate
+            if ($LASTEXITCODE -ne 0) { throw "dotnet nuget push failed for $file" }
+          }
+
+  create-release:
+    name: Create GitHub Release
+    needs: [version, create-tag, publish-nuget]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download release files
+        uses: actions/download-artifact@v4
+        with:
+          name: release-files
+          path: release
+
+      - name: Create release
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VERSION: ${{ needs.version.outputs.version }}
+          TAG: ${{ needs.version.outputs.tag }}
+          PUBLISHED: ${{ needs.publish-nuget.outputs.published }}
+        run: |
+          if [ "$PUBLISHED" = "true" ]; then
+            SOURCE=""
+            WHERE="from NuGet.org"
+          else
+            SOURCE=" --add-source <folder with the downloaded .nupkg files>"
+            WHERE="from the packages attached to this release (not on NuGet.org yet)"
+          fi
+
+          {
+            echo "## EdgeMcp ${VERSION}"
+            echo
+            echo "Fast Microsoft Edge automation for coding agents in the agent's own Edge session."
+            echo
+            echo "### Installation"
+            echo
+            echo "Install ${WHERE}:"
+            echo
+            echo '```powershell'
+            echo "dotnet tool install --global EdgeMcp.CLI --version ${VERSION}${SOURCE}"
+            echo "dotnet tool install --global EdgeMcp.McpServer --version ${VERSION}${SOURCE}"
+            echo '```'
+            echo
+            echo "\`edgecli-fast.exe\` (win-x64, NativeAOT) answers through the running \`edgecli\` service without"
+            echo "starting .NET. It needs \`%LOCALAPPDATA%\\edgemcp\\native-client.txt\` with the path of \`edgecli.exe\` on"
+            echo "the first line and \`${VERSION}\` on the second; without it, it just runs \`edgecli\`."
+            echo "\`scripts/install-local.ps1\` from a checkout installs all three tools and writes that file."
+            echo
+            echo "### Requirements"
+            echo
+            echo "- Windows with Microsoft Edge"
+            echo "- .NET 9 Runtime or SDK"
+            awk -v version="$VERSION" '
+              $0 ~ "^## \\[" version "\\]" { found = 1; next }
+              found && /^## \[/ { exit }
+              found { print }
+            ' CHANGELOG.md
+          } > release_notes.md
+          cat release_notes.md
+
+          gh release create "$TAG" release/nupkg/*.nupkg release/native/edgecli-fast.exe \
+            --title "EdgeMcp $VERSION" \
+            --notes-file release_notes.md

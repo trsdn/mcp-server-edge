@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-17
+
 ### Added
 - `edgecli` and `mcp-edge`: the agent's own Edge session (separate persistent profile, headless or visible),
   `mode` switch that keeps pages and sign-ins, `handover` to the user, numbered page observation with a page
@@ -18,6 +20,8 @@
   `handover` or `run` fills `--tab` for later steps; `stop`, and `start`/`mode` when they restart Edge, drop it.
   Five commands take 675 ms instead of 975 ms as five calls.
 - `bench/settle_bench.py`, `bench/batch_bench.py` and local fixture pages, with results in `bench/README.md`.
+- CI (build, tests, NativeAOT `edgecli-fast`, packages) and a release workflow that tags, publishes to NuGet.org
+  when `NUGET_USER` is set, and attaches both packages and `edgecli-fast.exe` to the GitHub release.
 
 ### Changed
 - `act`, `key`, `scroll`, `upload`, `drag` and plan runs wait for the page's own fetch/XHR requests (up to 2 s)
