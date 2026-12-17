@@ -71,7 +71,7 @@ public sealed class EdgeTools
         Run(() => EdgeService.ActAsync(tab, n, action, value, version, null, null, cancellationToken));
 
     [McpServerTool(Name = "edge_run")]
-    [Description("Complete a planned multi-step page journey in one call. Pass url (opens a tab) or tab, the goal, ordered steps (one control action each, use visible labels) and values (text slots; only slot names reach the model). System One decides each step; unsure steps are re-asked with Luna (escalate auto|none|model). An unfinished run keeps its tab for edge_observe or edge_handover. Requires allowCloud with permission to send the goal, steps, page title and control labels.")]
+    [Description("Complete a planned multi-step page journey in one call. Pass url (opens a tab) or tab, the goal, ordered steps (one control action each, use visible labels) and values (text slots; only slot names reach the model). System One decides each step; unsure steps are re-asked with Luna (escalate auto|luna|ms11|none|model; default: the escalation saved with `edgecli decision set --escalate`, else auto). An unfinished run keeps its tab for edge_observe or edge_handover. Requires allowCloud with permission to send the goal, steps, page title and control labels.")]
     public static Task<string> RunPlan(string goal, string? url = null, string? tab = null, string[]? steps = null,
         JsonElement? values = null, bool closeTab = false, string? escalate = null, string? model = null, int maxSteps = 8,
         double threshold = 0.75, bool allowCloud = false, CancellationToken cancellationToken = default) =>

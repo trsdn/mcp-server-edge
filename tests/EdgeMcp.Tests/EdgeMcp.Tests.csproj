@@ -20,6 +20,7 @@
     <Compile Include="..\..\src\EdgeMcp.CLI\DaemonProtocol.cs" Link="DaemonProtocol.cs" />
     <Compile Include="..\..\src\EdgeMcp.CLI\BatchRunner.cs" Link="BatchRunner.cs" />
     <Compile Include="..\..\src\EdgeMcp.CLI\CliArgs.cs" Link="CliArgs.cs" />
+    <Compile Include="..\..\src\EdgeMcp.CLI\CliApp.cs" Link="CliApp.cs" />
   </ItemGroup>
 
 </Project>

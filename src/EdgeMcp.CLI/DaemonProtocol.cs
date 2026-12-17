@@ -13,6 +13,20 @@ internal static class DaemonProtocol
     public const int Declined = -2;
 
     /// <summary>
+    /// Whether edgecli-fast sends these arguments to the service. serve, help (also `run --help`) and version stay
+    /// with the managed edgecli; everything else, decision included, runs in the service exactly as edgecli would run
+    /// it (same working directory and EDGEMCP_* settings, and the decision configuration is read from disk per
+    /// request). Without a service the managed edgecli answers.
+    /// </summary>
+    public static bool NativeForwards(string[] args) =>
+        args.Length > 0
+        && args[0].ToLowerInvariant() is not ("serve" or "help" or "--help" or "-h" or "version" or "--version" or "-v")
+        && !AsksForHelp(args);
+
+    /// <summary>A help request for a command (`run --help`), which needs no service.</summary>
+    public static bool AsksForHelp(string[] args) => args.Any(arg => arg is "--help" or "-h");
+
+    /// <summary>
     /// Only batch reads standard input, and only without --input &lt;file&gt;: piped, or explicitly with --input -.
     /// Matches CliArgs, where the last --input wins.
     /// </summary>

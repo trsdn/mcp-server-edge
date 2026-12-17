@@ -20,6 +20,13 @@ internal static class CliApp
         {
             var input = new CliArgs(args.Skip(1));
             jsonOptions.WriteIndented = input.HasFlag("--pretty");
+            if (DecisionConfiguration.WantsHelp(input))
+            {
+                if (CommandUsage(command, input) is { } usage) output.WriteLine(usage);
+                else WriteHelp(output);
+                return 0;
+            }
+
             if (command == "batch") return await BatchRunner.RunAsync(input, stdin, output, ExecuteAsync, jsonOptions, token);
             output.WriteLine(JsonSerializer.Serialize(await ExecuteAsync(command, input, token), jsonOptions));
             return 0;
@@ -88,9 +95,41 @@ internal static class CliApp
             input.HasFlag("--close-tab"), input.GetOption("--browser"), input.GetOption("--cdp"), null, token);
     }
 
-    public static void WriteHelp()
+    public const string RunUsage = """
+        Usage: edgecli run --goal <intent> (--tab <id> | --url <address>) --steps '["step 1","step 2"]'
+                           [--values '{"slot":"text"}'] [--close-tab] [--escalate auto|luna|ms11|none|<model>]
+                           [--model ms11|luna|<model-id>] [--account <gh-user>] [--threshold 0.5..1]
+                           [--max-steps n] [--browser <name> | --cdp <ws-url>] --allow-cloud
+        Runs a plan on a page: System One maps each step to a numbered control, the page settles, the next step follows.
+          --goal <intent>           what the run should achieve
+          --tab <id> | --url <url>  an open tab, or a new tab for this address
+          --steps <JSON array>      planned steps, one control action each, written with the visible labels
+          --values <JSON>           text the run may type, by slot name; only slot names reach the model
+          --close-tab               close the tab when the run completed (an unfinished run keeps it for handover)
+          --escalate <value>        model asked once for a step the fast model is unsure about: auto (Luna behind
+                                    the default System One endpoint), luna, ms11, none or a model id.
+                                    Default: `edgecli decision set --escalate`, else auto
+          --model, --account        per-call preset or model id, and GitHub account for --auth gh
+          --threshold <p>           minimum probability to act (default 0.75)
+          --max-steps <n>           step limit (default 8)
+          --allow-cloud             required unless the decision endpoint is loopback
+        Decisions are off until `edgecli decision enable` (or EDGEMCP_DECISIONS=on).
+        """;
+
+    /// <summary>The usage for a command's --help, or null when the general help applies.</summary>
+    internal static string? CommandUsage(string command, IDecisionOptions input) => command switch
     {
-        Console.WriteLine("""
+        "run" => RunUsage,
+        "decision" => input.GetPositionals().FirstOrDefault(p => !p.StartsWith('-') && !p.StartsWith('/'))
+            ?.Equals("set", StringComparison.OrdinalIgnoreCase) == true
+            ? DecisionConfiguration.SetUsage
+            : DecisionConfiguration.Usage,
+        _ => null
+    };
+
+    public static void WriteHelp(TextWriter output)
+    {
+        output.WriteLine("""
             edgecli - fast, plan-driven Microsoft Edge automation (own Edge session, DevTools, System One)
 
             Session (the agent's own Edge, separate profile %LOCALAPPDATA%\edgemcp\profile):
@@ -124,9 +163,10 @@ internal static class CliApp
 
             Plan loop (System One decides each step; unsure steps are re-asked with Luna):
               run --goal <intent> (--tab <id> | --url <address>) --steps '["step 1","step 2"]'
-                  [--values '{"slot":"text"}'] [--close-tab] [--escalate auto|none|<model>] [--model ms11|luna]
+                  [--values '{"slot":"text"}'] [--close-tab] [--escalate auto|luna|ms11|none|<model>] [--model ms11|luna]
                   [--threshold 0.5..1] [--max-steps n] --allow-cloud
                 Only slot names reach the model, never the values. Unfinished runs keep their tab for handover.
+                `edgecli run --help` lists every option.
 
             Batch (several commands in one call and one service round trip):
               batch [--input <file>|-] [--stop-on-error]        NDJSON or a JSON array of {"command":"act","args":{"n":3,
@@ -138,6 +178,10 @@ internal static class CliApp
                 Any invalid line rejects the whole batch before anything runs; exit code 1 when a step failed.
 
             Decisions: decision status|enable|disable|reset|set ...  (EDGEMCP_DECISIONS=on|off overrides)
+              decision set [--preset ms11|luna] [--endpoint <url>] [--format decisions|systemone] [--model <id>]
+                  [--auth gh|none|env:<VAR>] [--account <gh-user>] [--escalate auto|luna|ms11|none|<model>]
+                needs at least one option (`edgecli decision set --help`); a per-call --escalate wins over the
+                persisted one; status shows escalate and the resolved escalation model.
             Other browsers: --browser edge|chrome|... uses that browser's remote debugging (edge://inspect),
                             --cdp ws://127.0.0.1:<port>/devtools/browser/<id> any loopback endpoint.
             Output is JSON (--pretty to indent). Errors: {"success":false,"error":...} with exit code 1.

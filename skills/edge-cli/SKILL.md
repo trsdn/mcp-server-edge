@@ -29,6 +29,8 @@ Edge (separate profile, never the user's browser). Output is JSON; errors are `{
 - `edgecli mode visible` when the user wants to watch; `edgecli mode headless` to keep the desktop quiet.
 - `edgecli start`, `status`, `stop`, `tabs`, `open --url`, `navigate`, `close`, `screenshot --tab <id>`.
 - Decisions need `edgecli decision enable` (or `EDGEMCP_DECISIONS=on`) and `--allow-cloud` per run. Supply the
-  flag yourself for an already approved task; do not ask again for the same scope.
+  flag yourself for an already approved task; do not ask again for the same scope. `edgecli decision status`
+  shows the endpoint and escalation; change them (`decision set`, e.g. `--escalate none`) only when asked.
+  `edgecli run --help` lists every run option.
 - Use the user's own Edge (`--browser edge`) only when explicitly asked.
 - Never drive banking, payment or admin pages without explicit instruction.

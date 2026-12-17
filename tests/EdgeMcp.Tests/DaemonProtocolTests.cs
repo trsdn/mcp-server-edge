@@ -12,6 +12,32 @@ public sealed class DaemonProtocolTests
         Assert.DoesNotContain('+', DaemonProtocol.PipeName("1.0.0+abc"));
     }
 
+    [Theory]
+    [InlineData("decision status", true)]
+    [InlineData("decision set --escalate none", true)]
+    [InlineData("run --goal x", true)]
+    [InlineData("serve", false)]
+    [InlineData("help", false)]
+    [InlineData("--help", false)]
+    [InlineData("-h", false)]
+    [InlineData("version", false)]
+    [InlineData("-v", false)]
+    [InlineData("run --help", false)]
+    [InlineData("decision set -h", false)]
+    public void NativeClientForwardsDecisionCommandsButNotServeHelpOrVersion(string command, bool forwards)
+    {
+        Assert.Equal(forwards, DaemonProtocol.NativeForwards(command.Split(' ')));
+    }
+
+    [Theory]
+    [InlineData("run --help", true)]
+    [InlineData("decision set -h", true)]
+    [InlineData("run --goal x", false)]
+    public void CliCommandHelpNeedsNoService(string command, bool help)
+    {
+        Assert.Equal(help, DaemonProtocol.AsksForHelp(command.Split(' ')));
+    }
+
     [Fact]
     public void OnlyBehaviourChangingVariablesAreCompared()
     {
