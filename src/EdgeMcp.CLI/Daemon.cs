@@ -24,10 +24,10 @@ internal static class Daemon
         args.Length > 0 && !LocalOnly.Contains(args[0])
         && !string.Equals(Environment.GetEnvironmentVariable("EDGEMCP_DAEMON"), "off", StringComparison.OrdinalIgnoreCase);
 
-    public static async Task<(int ExitCode, string Output)?> TryForwardAsync(string[] args, CancellationToken cancellationToken)
+    public static async Task<(int ExitCode, string Output)?> TryForwardAsync(string[] args, string? input, CancellationToken cancellationToken)
     {
         var name = DaemonProtocol.PipeName(Version);
-        var reply = await SendAsync(name, args, 150, cancellationToken);
+        var reply = await SendAsync(name, args, input, 150, cancellationToken);
         if (reply is null)
         {
             // This call runs in-process; the service started now answers the next one.
@@ -38,14 +38,14 @@ internal static class Daemon
         return reply is { ExitCode: not DaemonProtocol.Declined } ? reply : null;
     }
 
-    private static async Task<(int ExitCode, string Output)?> SendAsync(string name, string[] args, int connectMs,
+    private static async Task<(int ExitCode, string Output)?> SendAsync(string name, string[] args, string? input, int connectMs,
         CancellationToken cancellationToken)
     {
         try
         {
             await using var pipe = new NamedPipeClientStream(".", name, PipeDirection.InOut, PipeOptions.Asynchronous | PipeOptions.CurrentUserOnly);
             await pipe.ConnectAsync(connectMs, cancellationToken);
-            var request = JsonSerializer.Serialize(new Request(args, Environment.CurrentDirectory, DaemonProtocol.RelevantEnvironment()));
+            var request = JsonSerializer.Serialize(new Request(args, Environment.CurrentDirectory, DaemonProtocol.RelevantEnvironment(), input));
             await pipe.WriteAsync(Encoding.UTF8.GetBytes(request + "\n"), cancellationToken);
             await pipe.FlushAsync(cancellationToken);
             using var reader = new StreamReader(pipe, Encoding.UTF8);
@@ -147,7 +147,7 @@ internal static class Daemon
                         Environment.CurrentDirectory = Directory.Exists(request.Cwd) ? request.Cwd : Environment.CurrentDirectory;
                         using var output = new StringWriter();
                         using var timeout = new CancellationTokenSource(TimeSpan.FromMinutes(10));
-                        var exit = await CliApp.RunAsync(args, output, timeout.Token);
+                        var exit = await CliApp.RunAsync(args, output, request.Input is null ? null : new StringReader(request.Input), timeout.Token);
                         response = new Response(exit, output.ToString());
                     }
                     finally
@@ -166,7 +166,7 @@ internal static class Daemon
         }
     }
 
-    private sealed record Request(string[] Args, string Cwd, SortedDictionary<string, string> Env);
+    private sealed record Request(string[] Args, string Cwd, SortedDictionary<string, string> Env, string? Input = null);
 
     private sealed record Response(int Exit, string Output);
 }

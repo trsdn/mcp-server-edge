@@ -7,7 +7,8 @@ internal sealed class CliArgs : IDecisionOptions
 {
     private static readonly HashSet<string> Flags = new(StringComparer.Ordinal)
     {
-        "--visible", "--headless", "--close-tab", "--gone", "--allow-cloud", "--pretty", "--compact", "-q", "--quiet", "--help", "-h"
+        "--visible", "--headless", "--close-tab", "--gone", "--allow-cloud", "--pretty", "--compact", "-q", "--quiet", "--help", "-h",
+        "--stop-on-error"
     };
 
     private readonly Dictionary<string, string> options = new(StringComparer.Ordinal);

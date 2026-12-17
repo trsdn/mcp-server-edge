@@ -15,6 +15,8 @@ the agent's own Edge (separate profile, never the user's browser). Every tool re
    `run.lastDecision` and `run.steps` and never repeat steps that already acted.
 2. Single action or an unfinished run: `edge_observe` (optionally `filter`), then `edge_act` with `n`, `action`
    (`click`, `type`, `choose`, `toggle`, `select`), `value` and the observed `version`. On `stale`, observe again.
+   The page in the `edge_act` result is taken after the page settled (its requests included, up to 2 s): do not
+   observe again just to check it.
 3. Beyond controls: `edge_key` (`Enter`, `Tab`, chords like `Control+A`), `edge_scroll`, `edge_upload` (`n` and
    local `files`), `edge_drag` (`from`, `to`), `edge_wait` (`text`, `gone`). Controls inside iframes are included
    and marked `inFrame`.

@@ -278,4 +278,88 @@ internal static class WebScripts
   return { method: 'dom' };
 }
 """;
+
+    /// <summary>
+    /// Notes which nodes keep changing on their own (clocks, tickers, carousels) while no action is being watched, so
+    /// <see cref="Watch"/> can ignore them. Started by every observation; stops a minute after the last one.
+    /// Changes within 15 ms of each other count once, so a single burst of rendering is not mistaken for a ticker.
+    /// </summary>
+    public const string Noise = """
+() => {
+  const state = globalThis.__edgemcp ??= { seq: 0, ids: new WeakMap(), byId: new Map() };
+  const until = performance.now() + 60000;
+  if (state.noise) { state.noise.until = until; return; }
+  const noise = { changed: new WeakMap(), until };
+  noise.observer = new MutationObserver(records => {
+    const at = performance.now();
+    if (at > noise.until) { noise.observer.disconnect(); if (state.noise === noise) state.noise = null; return; }
+    if (state.watch) return;
+    for (const r of records) {
+      if (r.attributeName === 'style') continue;
+      const seen = noise.changed.get(r.target);
+      if (!seen || at - seen.last >= 10000) noise.changed.set(r.target, { n: 1, last: at });
+      else if (at - seen.last >= 15) { seen.n++; seen.last = at; }
+    }
+  });
+  const options = { subtree: true, childList: true, characterData: true, attributes: true };
+  noise.observer.observe(document, options);
+  for (const el of document.querySelectorAll('*')) if (el.shadowRoot) noise.observer.observe(el.shadowRoot, options);
+  state.noise = noise;
+}
+""";
+
+    /// <summary>The observation, with <see cref="Noise"/> started or kept alive first.</summary>
+    public const string ObserveNotingNoise = "((" + Noise + ")(), " + Observe + ")";
+
+    /// <summary>
+    /// Counts DOM changes in the document and its open shadow roots from now on, so the driver can tell when the
+    /// page has stopped reacting to an action. Style attributes are skipped: script animations rewrite them every
+    /// frame and would keep the page from ever looking settled. Nodes that changed at least three times on their
+    /// own shortly before (see <see cref="Noise"/>) are skipped for the same reason.
+    /// </summary>
+    public const string Watch = """
+() => {
+  const state = globalThis.__edgemcp ??= { seq: 0, ids: new WeakMap(), byId: new Map() };
+  if (state.watch) state.watch.observer.disconnect();
+  const watch = { changes: 0, last: 0, start: performance.now() };
+  const background = target => {
+    const seen = state.noise && state.noise.changed.get(target);
+    return !!seen && seen.n >= 3 && watch.start - seen.last < 10000;
+  };
+  watch.observer = new MutationObserver(records => {
+    let n = 0;
+    for (const r of records) if (r.attributeName !== 'style' && !background(r.target)) n++;
+    if (n) { watch.changes += n; watch.last = performance.now(); }
+  });
+  const options = { subtree: true, childList: true, characterData: true, attributes: true };
+  watch.observer.observe(document, options);
+  for (const el of document.querySelectorAll('*')) if (el.shadowRoot) watch.observer.observe(el.shadowRoot, options);
+  state.watch = watch;
+  return true;
+}
+""";
+
+    /// <summary>
+    /// How much longer the page must stay unchanged: quiet ms after the last change, or grace ms after the watch
+    /// started when nothing changed. Stops watching once that is reached and the driver says the network is quiet
+    /// (stop); null when no watch is running.
+    /// </summary>
+    public const string WatchWait = """
+(quiet, grace, stop) => {
+  const state = globalThis.__edgemcp, watch = state && state.watch;
+  if (!watch) return null;
+  const now = performance.now();
+  const wait = watch.changes ? quiet - (now - watch.last) : grace - (now - watch.start);
+  if (wait <= 0 && stop) { watch.observer.disconnect(); state.watch = null; }
+  return { wait: Math.max(0, wait), changes: watch.changes, elapsed: now - watch.start };
+}
+""";
+
+    public const string Unwatch = """
+(() => {
+  const state = globalThis.__edgemcp;
+  if (state && state.watch) { state.watch.observer.disconnect(); state.watch = null; }
+  return true;
+})()
+""";
 }

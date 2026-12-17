@@ -14,6 +14,7 @@ internal sealed class CdpConnection : IAsyncDisposable
 {
     private readonly ClientWebSocket socket = new();
     private readonly ConcurrentDictionary<int, TaskCompletionSource<JsonElement>> pending = new();
+    private readonly ConcurrentDictionary<string, Action<string, JsonElement>> listeners = new(StringComparer.Ordinal);
     private readonly SemaphoreSlim sendLock = new(1, 1);
     private readonly CancellationTokenSource lifetime = new();
     private Task? receiving;
@@ -116,11 +117,34 @@ internal sealed class CdpConnection : IAsyncDisposable
         }
     }
 
+    /// <summary>
+    /// Passes the events of one session to the handler until disposed. The handler runs on the receive loop: it must
+    /// return quickly, not throw, and copy what it needs, because the event data is released afterwards.
+    /// </summary>
+    public IDisposable Listen(string sessionId, Action<string, JsonElement> handler)
+    {
+        listeners[sessionId] = handler;
+        return new Subscription(() => listeners.TryRemove(new KeyValuePair<string, Action<string, JsonElement>>(sessionId, handler)));
+    }
+
+    private sealed class Subscription(Action dispose) : IDisposable
+    {
+        public void Dispose() => dispose();
+    }
+
     private void Dispatch(byte[] payload)
     {
         using var document = JsonDocument.Parse(payload);
         var root = document.RootElement;
-        if (!root.TryGetProperty("id", out var idElement) || !pending.TryRemove(idElement.GetInt32(), out var waiting))
+        if (!root.TryGetProperty("id", out var idElement))
+        {
+            if (root.TryGetProperty("sessionId", out var session) && root.TryGetProperty("method", out var method)
+                && listeners.TryGetValue(session.GetString() ?? string.Empty, out var listener))
+                listener(method.GetString() ?? string.Empty, root.TryGetProperty("params", out var data) ? data : default);
+            return;
+        }
+
+        if (!pending.TryRemove(idElement.GetInt32(), out var waiting))
             return;
         if (root.TryGetProperty("error", out var error))
         {

@@ -33,10 +33,12 @@ public sealed class RunLoopTests
         Assert.Contains("Results for", contexts[^1], StringComparison.Ordinal);
     }
 
-    [Fact]
-    public async Task RunStopsWhenSameActionRepeatsOnUnchangedScreen()
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task RunStopsWhenSameActionRepeatsOnUnchangedScreen(bool quiet)
     {
-        var driver = new FakeDriver { IgnoreClicks = true };
+        var driver = new FakeDriver { IgnoreClicks = true, Quiet = quiet };
         var result = await RunLoop.RunAsync(driver, FastSettings, (_, questions, _) =>
             Answer(questions, Find(questions, "click button \"Search\""), 0.95),
             CancellationToken.None);
@@ -46,10 +48,12 @@ public sealed class RunLoopTests
         Assert.Equal(1, driver.Clicks);
     }
 
-    [Fact]
-    public async Task RunRedecidesInsteadOfActingOnChangedScreen()
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task RunRedecidesInsteadOfActingOnChangedScreen(bool quiet)
     {
-        var driver = new FakeDriver();
+        var driver = new FakeDriver { Quiet = quiet };
         var decisions = 0;
         var result = await RunLoop.RunAsync(driver, FastSettings, (_, questions, _) =>
         {
@@ -151,6 +155,22 @@ public sealed class RunLoopTests
     }
 
     [Fact]
+    public async Task RunSettlesWithOneObservationWhenThePageGoesQuiet()
+    {
+        var driver = new FakeDriver { Quiet = true };
+        var settings = FastSettings with { Steps = ["type the query", "press search"] };
+        var result = await RunLoop.RunAsync(driver, settings, (_, questions, _) =>
+            Answer(questions, driver.Typed is null ? Find(questions, "type into") : Find(questions, "click button \"Search\""), 0.95),
+            CancellationToken.None);
+
+        Assert.Equal("completed", JsonSerializer.SerializeToElement(result).GetProperty("outcome").GetString());
+        // Opening, typing and the click each settle with one observation; each step also re-checks before acting.
+        Assert.Equal(5, driver.Observations);
+        // A click gets three polls to show an effect, typing and the opened page one.
+        Assert.Equal([1, 1, 3], driver.Graces);
+    }
+
+    [Fact]
     public void ParseValuesRejectsBadSlots()
     {
         Assert.Throws<ArgumentException>(() => RunLoop.ParseValues("{\"bad slot\":\"x\"}"));
@@ -177,8 +197,21 @@ public sealed class RunLoopTests
         public bool IgnoreClicks { get; init; }
         public bool DuplicateButton { get; init; }
         public bool ShowBanner { get; set; }
+        public bool Quiet { get; init; }
+        public int Observations { get; private set; }
+        public List<int> Graces { get; } = [];
 
-        public Task<RunLoop.Observation> ObserveAsync(CancellationToken cancellationToken) => Task.FromResult(Observe());
+        public Task<RunLoop.Observation> ObserveAsync(CancellationToken cancellationToken)
+        {
+            Observations++;
+            return Task.FromResult(Observe());
+        }
+
+        public Task<bool> WaitQuietAsync(int graceMs, int quietMs, int capMs, int busyCapMs, CancellationToken cancellationToken)
+        {
+            Graces.Add(graceMs);
+            return Task.FromResult(Quiet);
+        }
 
         private RunLoop.Observation Observe()
         {

@@ -21,6 +21,9 @@ internal sealed class WebDriver : RunLoop.IDriver
     private readonly Dictionary<string, int> frameKeys = new(StringComparer.Ordinal);
     private readonly Dictionary<int, Frame> framesByKey = [];
     private readonly Dictionary<string, string> oopifSessions = new(StringComparer.Ordinal);
+    private readonly RequestTracker requests = new();
+    private readonly Dictionary<string, IDisposable> networkSessions = new(StringComparer.Ordinal);
+    private Frame? watched;
 
     /// <summary>A document the driver reads: the page itself or one iframe.</summary>
     private sealed class Frame
@@ -54,6 +57,8 @@ internal sealed class WebDriver : RunLoop.IDriver
 
     public async Task DetachAsync()
     {
+        foreach (var subscription in networkSessions.Values) subscription.Dispose();
+        networkSessions.Clear();
         foreach (var session in oopifSessions.Values.Append(pageSession))
         {
             try
@@ -155,7 +160,7 @@ internal sealed class WebDriver : RunLoop.IDriver
         {
             try
             {
-                var page = await EvaluateAsync(Main, WebScripts.Observe, cancellationToken);
+                var page = await EvaluateAsync(Main, WebScripts.ObserveNotingNoise, cancellationToken);
                 if (page.GetProperty("ready").GetString() == "loading" && DateTime.UtcNow < deadline)
                 {
                     await Task.Delay(50, cancellationToken);
@@ -170,7 +175,7 @@ internal sealed class WebDriver : RunLoop.IDriver
                     if (controls.Count >= MaxControls) break;
                     try
                     {
-                        Collect(frame, await EvaluateAsync(frame, WebScripts.Observe, cancellationToken), controls, texts);
+                        Collect(frame, await EvaluateAsync(frame, WebScripts.ObserveNotingNoise, cancellationToken), controls, texts);
                     }
                     catch (CdpException)
                     {
@@ -298,9 +303,12 @@ internal sealed class WebDriver : RunLoop.IDriver
         JsonElement target;
         try
         {
+            await TrackRequestsAsync(frame.Session, cancellationToken);
+            // The watch starts in the same evaluation, so changes made by typing are counted too.
             target = await EvaluateAsync(frame,
-                $"({WebScripts.Prepare})({id.ToString(CultureInfo.InvariantCulture)}, {JsonSerializer.Serialize(verb)}, {JsonSerializer.Serialize(value)})",
+                $"(({WebScripts.Watch})(), ({WebScripts.Prepare})({id.ToString(CultureInfo.InvariantCulture)}, {JsonSerializer.Serialize(verb)}, {JsonSerializer.Serialize(value)}))",
                 cancellationToken);
+            watched = frame;
         }
         catch (CdpException)
         {
@@ -321,6 +329,113 @@ internal sealed class WebDriver : RunLoop.IDriver
 
         await EvaluateAsync(frame, $"({WebScripts.DomClick})({id.ToString(CultureInfo.InvariantCulture)})", cancellationToken);
         return new { action = verb, method = "dom" };
+    }
+
+    /// <summary>Starts counting DOM changes and requests in the page, before an action that does not go through ActAsync.</summary>
+    public async Task WatchAsync(CancellationToken cancellationToken)
+    {
+        try
+        {
+            await TrackRequestsAsync(pageSession, cancellationToken);
+            await EvaluateAsync(Main, $"({WebScripts.Watch})()", cancellationToken);
+            watched = Main;
+        }
+        catch (CdpException)
+        {
+            watched = null;
+        }
+    }
+
+    /// <summary>
+    /// Waits in the document of the last action (or, without one, the page from now on) until no DOM change has
+    /// happened for quietMs, or none at all within graceMs of the watch start, and no fetch or XHR request started
+    /// since is still running or ended less than quietMs ago. Gives up at capMs, or at busyCapMs while requests run.
+    /// The page only counts changes; the timing runs here, because hidden tabs throttle page timers.
+    /// </summary>
+    public async Task<bool> WaitQuietAsync(int graceMs, int quietMs, int capMs, int busyCapMs, CancellationToken cancellationToken)
+    {
+        var frame = watched;
+        watched = null;
+        try
+        {
+            if (frame is null)
+            {
+                frame = Main;
+                await TrackRequestsAsync(pageSession, cancellationToken);
+                await EvaluateAsync(frame, $"({WebScripts.Watch})()", cancellationToken);
+            }
+
+            var quiet = quietMs.ToString(CultureInfo.InvariantCulture);
+            var grace = graceMs.ToString(CultureInfo.InvariantCulture);
+            while (true)
+            {
+                var (running, idle, sinceLastEnd) = requests.State();
+                var networkQuiet = NetworkQuiet(running, sinceLastEnd, quietMs);
+                var state = await EvaluateAsync(frame,
+                    $"({WebScripts.WatchWait})({quiet}, {grace}, {(networkQuiet ? "true" : "false")})", cancellationToken);
+                if (state.ValueKind != JsonValueKind.Object) return false;
+                var step = NextQuietStep(state.GetProperty("wait").GetDouble(), state.GetProperty("elapsed").GetDouble(),
+                    running, sinceLastEnd, quietMs, capMs, busyCapMs);
+                if (step.Done) return true;
+                if (step.GiveUp)
+                {
+                    // A page that never stops changing (tickers, carousels): let the caller compare observations.
+                    await EvaluateAsync(frame, WebScripts.Unwatch, cancellationToken);
+                    return false;
+                }
+
+                var delay = Task.Delay((int)Math.Ceiling(step.DelayMs), cancellationToken);
+                // While requests run, wake up as soon as the last one ends.
+                await (running > 0 ? Task.WhenAny(idle, delay) : delay);
+                cancellationToken.ThrowIfCancellationRequested();
+            }
+        }
+        catch (CdpException)
+        {
+            // Navigation replaced the document and its watch.
+            return false;
+        }
+    }
+
+    private static bool NetworkQuiet(int running, double? sinceLastEndMs, int quietMs) =>
+        running == 0 && (sinceLastEndMs is null || sinceLastEndMs >= quietMs);
+
+    /// <summary>
+    /// One turn of <see cref="WaitQuietAsync"/>: done once the page (pageWaitMs, from the page) and the network are
+    /// quiet. Gives up at capMs after the watch started, at busyCapMs while requests run, and capMs after the last
+    /// request ended, so a slow answer still gets time to render; otherwise says how long to wait.
+    /// </summary>
+    internal static (bool Done, bool GiveUp, double DelayMs) NextQuietStep(double pageWaitMs, double elapsedMs, int running,
+        double? sinceLastEndMs, int quietMs, int capMs, int busyCapMs)
+    {
+        if (pageWaitMs <= 0 && NetworkQuiet(running, sinceLastEndMs, quietMs)) return (true, false, 0);
+        var limit = running > 0 ? Math.Max(capMs, busyCapMs)
+            : sinceLastEndMs is { } sinceEnd ? Math.Max(capMs, elapsedMs - sinceEnd + capMs)
+            : capMs;
+        var left = limit - elapsedMs;
+        if (left <= 0) return (false, true, 0);
+        var wait = running > 0 ? left : Math.Max(pageWaitMs, quietMs - (sinceLastEndMs ?? quietMs));
+        return (false, false, Math.Max(1, Math.Min(wait, left)));
+    }
+
+    /// <summary>Counts the fetch and XHR requests of a document from now on; enables network events on its session once.</summary>
+    private async Task TrackRequestsAsync(string session, CancellationToken cancellationToken)
+    {
+        requests.Reset();
+        if (networkSessions.ContainsKey(session)) return;
+        var subscription = connection.Listen(session, requests.OnEvent);
+        try
+        {
+            // Only the events are needed: no response bodies kept, no post data in the events.
+            await connection.SendAsync("Network.enable", new { maxTotalBufferSize = 0, maxResourceBufferSize = 0, maxPostDataSize = 0 },
+                session, cancellationToken, timeoutSeconds: 5);
+            networkSessions[session] = subscription;
+        }
+        catch (Exception ex) when (ex is CdpException or TimeoutException)
+        {
+            // Without network events the DOM alone decides, as before.
+            subscription.Dispose();
+        }
     }
 
     /// <summary>

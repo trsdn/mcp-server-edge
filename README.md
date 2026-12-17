@@ -22,10 +22,14 @@ It never touches your browser and needs no approval dialog.
 Use `visible` to watch the agent work and step in at any time; `headless` keeps the desktop quiet. Sign in once
 in visible mode and later headless runs reuse the session.
 
+Only the agent uses its profile, so an Edge still holding it (for example one that restarted itself to apply an
+update) is ended at the next `start` or `stop`. With `--profile <dir>` that Edge is left alone and the command
+fails with the process id instead.
+
 ## Pages
 
 ```powershell
-edgecli open --url https://example.org/orders           # background tab + numbered controls
+edgecli open --url https://example.org/orders           # new tab + numbered controls
 edgecli observe --tab <id> --filter order               # numbered controls, headings/status texts, version
 edgecli act --tab <id> --n 62 --action type --value 4711 --version <v>
 edgecli act --tab <id> --n 65 --action click --version <v>
@@ -44,6 +48,31 @@ edgecli upload --tab <id> --n 14 --file "C:\docs\invoice.pdf"   # also hidden fi
 edgecli drag --tab <id> --from 21 --to 30                       # HTML5 drag-and-drop or a mouse drag
 edgecli wait --tab <id> --text "Saved" [--gone] [--timeout 10000]
 ```
+
+## Several commands in one call
+
+`edgecli batch` runs NDJSON or a JSON array of commands in one process start and one service round trip:
+
+```powershell
+@'
+{"command":"open","args":{"url":"https://example.org/orders"}}
+{"command":"act","args":{"n":62,"action":"type","value":"4711"}}
+{"command":"act","args":{"n":65,"action":"click"}}
+{"command":"close"}
+'@ | edgecli-fast batch --stop-on-error
+```
+
+- `args` holds the options without `--` (`true` for a bare flag such as `gone`, arrays and objects for `--steps`
+  and `--values`), or an array of raw tokens. The command may carry positionals: `{"command":"mode headless"}`.
+- The tab from `open`, `handover` or `run` is passed to later steps that have no `--tab` (`run` only without
+  `--url`), until that tab is closed. `stop`, and `start` or `mode` when they restart Edge, drop it, because the
+  reopened pages get new ids.
+- Output: one line per step `{"index","command","success","result"|"error","errorType","elapsedMs"}` whose
+  `result` is what the single command prints, then `{"summary":{"steps","succeeded","failed","skipped","tab",
+  "elapsedMs"}}`. Exit code 1 when a step failed; `--stop-on-error` skips the rest.
+- Every line is checked before the first one runs: an invalid line rejects the batch with its line number.
+- `--input <file>` reads a file instead of standard input. `serve`, `help`, `version`, `decision` and `batch`
+  cannot run inside a batch.
 
 ## Plan runs
 
@@ -71,6 +100,18 @@ edgecli run --url https://example.org/orders --goal "Look up order 4711 and show
   tabs do not delay them. Clicks in frames scroll the frame into view first. Typing uses the native value setter
   plus input/change events; keys are trusted key events including editing chords such as Control+A.
 - Scrolling is done by script, because background tabs ignore mouse-wheel events.
+- After an action, `act`, `key`, `scroll`, `upload` and `drag` report the page once it has settled: no DOM change
+  for 30 ms and none of the page's own fetch/XHR requests still running (followed over DevTools). A click,
+  `key`, `scroll`, `upload` and `drag` wait at least 150 ms; `type`, `choose`, `toggle` and `select` 50 ms. A page
+  that keeps changing is cut off 250 ms after that, a request still running 2 s after the action as well; the
+  page is then shown as it is. Elements that keep changing on their own between actions (at least three changes,
+  the last one within 10 s: clocks, tickers, carousels) do not count. Work that only waits on timers, without a
+  request, is not seen; the next `observe` shows its result.
+- In the own headless session every tab gets its own (invisible) window, because Edge throttles a tab behind
+  another one: timers about once per second, no animation frames. Visible mode keeps tabs, so no window pops up
+  on your desktop; the session starts with `--disable-background-timer-throttling`,
+  `--disable-renderer-backgrounding` and `--disable-backgrounding-occluded-windows` (from the next start of the
+  agent's Edge). Other browsers (`--browser`, `--cdp`) keep their own throttling.
 
 ## Speed
 
@@ -81,6 +122,11 @@ in-process; `status` 115 ms vs. 300–600 ms. `EDGEMCP_DAEMON=off` runs every ca
 
 Measured (headless, warm decision service): a five-step form journey in 2.9 s including one Luna escalation;
 a three-step search on en.wikipedia.org in 4.4 s including page loads; about 15 ms per observation and 5 ms per click.
+
+On local fixture pages ([bench](bench/README.md)): a click whose result needs a 300 ms server answer is correct in
+the `act` result 96 of 96 times (before: 72 of 96, an extra observation each time); a plain click takes 286 ms
+instead of 410 ms with `edgecli`. Five commands as one `edgecli-fast batch` take 675 ms instead of 975 ms as
+five calls.
 
 ## Benchmark: plan + System One vs. Luna only
 

@@ -81,11 +81,14 @@ internal static class BrowserEndpoints
     public static async Task<Uri> ResolveAsync(string? browser, string? endpoint, Func<string, string?>? environment,
         CancellationToken cancellationToken)
     {
-        var configured = endpoint ?? (environment ?? Environment.GetEnvironmentVariable)("EDGEMCP_CDP_ENDPOINT");
-        if (string.IsNullOrWhiteSpace(configured) && (string.IsNullOrWhiteSpace(browser) || browser.Trim().Equals("own", StringComparison.OrdinalIgnoreCase)))
-            return await OwnBrowser.ResolveAsync(cancellationToken);
-        return Resolve(browser, configured, environment);
+        if (IsOwn(browser, endpoint, environment)) return await OwnBrowser.ResolveAsync(cancellationToken);
+        return Resolve(browser, endpoint ?? (environment ?? Environment.GetEnvironmentVariable)("EDGEMCP_CDP_ENDPOINT"), environment);
     }
+
+    /// <summary>True when commands go to the agent's own session, not to another browser or a configured endpoint.</summary>
+    public static bool IsOwn(string? browser, string? endpoint, Func<string, string?>? environment = null) =>
+        string.IsNullOrWhiteSpace(endpoint ?? (environment ?? Environment.GetEnvironmentVariable)("EDGEMCP_CDP_ENDPOINT"))
+        && (string.IsNullOrWhiteSpace(browser) || browser.Trim().Equals("own", StringComparison.OrdinalIgnoreCase));
 
     public static async Task<object> ListTabsAsync(string? browser, string? endpoint, CancellationToken cancellationToken)
     {

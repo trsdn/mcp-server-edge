@@ -4,12 +4,37 @@ namespace EdgeMcp.CLI;
 
 /// <summary>
 /// Pipe name and wire format shared by edgecli, its background service and the native edgecli-fast client.
-/// One request per connection: a line of UTF-8 JSON {"args":[...],"cwd":"...","env":{...}}, answered by
-/// {"exit":n,"output":"..."}; exit -2 means the client must run the command itself.
+/// One request per connection: a line of UTF-8 JSON {"Args":[...],"Cwd":"...","Env":{...},"Input":"..."}, answered
+/// by {"Exit":n,"Output":"..."}; exit -2 means the client must run the command itself. Input is the standard input a
+/// batch reads, taken by the client because the service has none.
 /// </summary>
 internal static class DaemonProtocol
 {
     public const int Declined = -2;
+
+    /// <summary>
+    /// Only batch reads standard input, and only without --input &lt;file&gt;: piped, or explicitly with --input -.
+    /// Matches CliArgs, where the last --input wins.
+    /// </summary>
+    public static bool ReadsStandardInput(string[] args, bool inputRedirected)
+    {
+        if (args.Length == 0 || !args[0].Equals("batch", StringComparison.OrdinalIgnoreCase)) return false;
+        string? file = null;
+        for (var i = 1; i < args.Length; i++)
+        {
+            if (args[i] == "--input" && i + 1 < args.Length) file = args[++i];
+            else if (args[i].StartsWith("--input=", StringComparison.Ordinal)) file = args[i]["--input=".Length..];
+        }
+
+        return (string.IsNullOrWhiteSpace(file) || file == "-") && (file is not null || inputRedirected);
+    }
+
+    /// <summary>UTF-8 regardless of the console code page, which would garble non-ASCII text in piped JSON.</summary>
+    public static string ReadStandardInput()
+    {
+        using var reader = new StreamReader(Console.OpenStandardInput(), new UTF8Encoding(false), detectEncodingFromByteOrderMarks: true);
+        return reader.ReadToEnd();
+    }
 
     /// <summary>Per user and per build, so a reinstalled CLI never talks to a service running old code.</summary>
     public static string PipeName(string version) =>

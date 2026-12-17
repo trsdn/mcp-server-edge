@@ -1,0 +1,1795 @@
+{
+ "mode": "act",
+ "page": "wizard",
+ "ms": 80,
+ "rounds": [
+  {
+   "new": {
+    "openMs": 488.5680000297725,
+    "steps": [
+     {
+      "step": "Start order",
+      "ms": 296.2379000382498,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Check availability",
+      "ms": 383.5692999418825,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Confirm order",
+      "ms": 286.30939999129623,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Finish",
+      "ms": 295.72130006272346,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     }
+    ]
+   },
+   "base": {
+    "openMs": 318.3873000089079,
+    "steps": [
+     {
+      "step": "Start order",
+      "ms": 406.5363999688998,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Check availability",
+      "ms": 410.1752999704331,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Confirm order",
+      "ms": 416.56510008033365,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Finish",
+      "ms": 388.6131999315694,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     }
+    ]
+   }
+  },
+  {
+   "base": {
+    "openMs": 337.92890002951026,
+    "steps": [
+     {
+      "step": "Start order",
+      "ms": 409.7890000557527,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Check availability",
+      "ms": 410.4409000137821,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Confirm order",
+      "ms": 407.23370003979653,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Finish",
+      "ms": 383.54720000643283,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     }
+    ]
+   },
+   "new": {
+    "openMs": 444.4987999740988,
+    "steps": [
+     {
+      "step": "Start order",
+      "ms": 289.9871999397874,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Check availability",
+      "ms": 373.68980003520846,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Confirm order",
+      "ms": 277.91309996973723,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Finish",
+      "ms": 282.3594000656158,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     }
+    ]
+   }
+  },
+  {
+   "new": {
+    "openMs": 463.19699997548014,
+    "steps": [
+     {
+      "step": "Start order",
+      "ms": 290.0828999700025,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Check availability",
+      "ms": 360.3301999391988,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Confirm order",
+      "ms": 265.68810001481324,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Finish",
+      "ms": 285.37699999287724,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     }
+    ]
+   },
+   "base": {
+    "openMs": 327.6426999364048,
+    "steps": [
+     {
+      "step": "Start order",
+      "ms": 411.30399995017797,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Check availability",
+      "ms": 407.0293999975547,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Confirm order",
+      "ms": 386.23109995387495,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Finish",
+      "ms": 421.43540002871305,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     }
+    ]
+   }
+  },
+  {
+   "base": {
+    "openMs": 315.54089998826385,
+    "steps": [
+     {
+      "step": "Start order",
+      "ms": 405.0380999688059,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Check availability",
+      "ms": 379.73499996587634,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Confirm order",
+      "ms": 387.446399894543,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Finish",
+      "ms": 404.4536999426782,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     }
+    ]
+   },
+   "new": {
+    "openMs": 424.7588000725955,
+    "steps": [
+     {
+      "step": "Start order",
+      "ms": 275.2609000308439,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Check availability",
+      "ms": 376.50659994687885,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Confirm order",
+      "ms": 263.6701000155881,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Finish",
+      "ms": 283.1759999971837,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     }
+    ]
+   }
+  },
+  {
+   "new": {
+    "openMs": 472.1111999824643,
+    "steps": [
+     {
+      "step": "Start order",
+      "ms": 284.8897000076249,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Check availability",
+      "ms": 358.3581999409944,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Confirm order",
+      "ms": 296.6090999543667,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Finish",
+      "ms": 281.38420009054244,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     }
+    ]
+   },
+   "base": {
+    "openMs": 325.8891999721527,
+    "steps": [
+     {
+      "step": "Start order",
+      "ms": 388.86639999691397,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Check availability",
+      "ms": 408.0756999319419,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Confirm order",
+      "ms": 389.3801000667736,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Finish",
+      "ms": 387.9070000257343,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     }
+    ]
+   }
+  },
+  {
+   "base": {
+    "openMs": 323.8850999623537,
+    "steps": [
+     {
+      "step": "Start order",
+      "ms": 412.1722000418231,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Check availability",
+      "ms": 404.06879992224276,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Confirm order",
+      "ms": 393.21220002602786,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Finish",
+      "ms": 413.07890007738024,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     }
+    ]
+   },
+   "new": {
+    "openMs": 431.11010000575334,
+    "steps": [
+     {
+      "step": "Start order",
+      "ms": 276.17409999947995,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Check availability",
+      "ms": 358.0872999737039,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Confirm order",
+      "ms": 252.48679996002465,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Finish",
+      "ms": 263.39009997900575,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     }
+    ]
+   }
+  },
+  {
+   "new": {
+    "openMs": 444.8493999661878,
+    "steps": [
+     {
+      "step": "Start order",
+      "ms": 281.2172999838367,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Check availability",
+      "ms": 345.92350001912564,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Confirm order",
+      "ms": 278.6720999283716,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Finish",
+      "ms": 281.38179995585233,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     }
+    ]
+   },
+   "base": {
+    "openMs": 318.76100006047636,
+    "steps": [
+     {
+      "step": "Start order",
+      "ms": 398.65690004080534,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Check availability",
+      "ms": 409.3133999267593,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Confirm order",
+      "ms": 405.1768999779597,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Finish",
+      "ms": 385.3929000906646,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     }
+    ]
+   }
+  },
+  {
+   "base": {
+    "openMs": 315.6270000617951,
+    "steps": [
+     {
+      "step": "Start order",
+      "ms": 425.84269994404167,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Check availability",
+      "ms": 409.14250002242625,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Confirm order",
+      "ms": 397.27079996373504,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Finish",
+      "ms": 406.4332999987528,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     }
+    ]
+   },
+   "new": {
+    "openMs": 470.25680006481707,
+    "steps": [
+     {
+      "step": "Start order",
+      "ms": 274.0603000856936,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Check availability",
+      "ms": 359.1073000570759,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Confirm order",
+      "ms": 264.3921000417322,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Finish",
+      "ms": 285.1246999343857,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     }
+    ]
+   }
+  },
+  {
+   "new": {
+    "openMs": 500.14649995137006,
+    "steps": [
+     {
+      "step": "Start order",
+      "ms": 309.24750003032386,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Check availability",
+      "ms": 396.5755000244826,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Confirm order",
+      "ms": 309.85650001093745,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Finish",
+      "ms": 281.70219995081425,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     }
+    ]
+   },
+   "base": {
+    "openMs": 367.563100066036,
+    "steps": [
+     {
+      "step": "Start order",
+      "ms": 494.79680007789284,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Check availability",
+      "ms": 407.91309997439384,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Confirm order",
+      "ms": 405.92829999513924,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Finish",
+      "ms": 406.6764001036063,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     }
+    ]
+   }
+  },
+  {
+   "base": {
+    "openMs": 349.8969000065699,
+    "steps": [
+     {
+      "step": "Start order",
+      "ms": 413.2711999118328,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Check availability",
+      "ms": 392.4997999565676,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Confirm order",
+      "ms": 402.2090999642387,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Finish",
+      "ms": 390.62730001751333,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     }
+    ]
+   },
+   "new": {
+    "openMs": 448.9952999865636,
+    "steps": [
+     {
+      "step": "Start order",
+      "ms": 280.7988999411464,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Check availability",
+      "ms": 357.4470999883488,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Confirm order",
+      "ms": 286.3776000449434,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Finish",
+      "ms": 266.0999000072479,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     }
+    ]
+   }
+  },
+  {
+   "new": {
+    "openMs": 480.11669993866235,
+    "steps": [
+     {
+      "step": "Start order",
+      "ms": 287.264300044626,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Check availability",
+      "ms": 353.0341999139637,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Confirm order",
+      "ms": 252.8247000882402,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Finish",
+      "ms": 286.8161000078544,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     }
+    ]
+   },
+   "base": {
+    "openMs": 360.50529999192804,
+    "steps": [
+     {
+      "step": "Start order",
+      "ms": 411.5629999432713,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Check availability",
+      "ms": 421.0843000328168,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Confirm order",
+      "ms": 407.2343000443652,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Finish",
+      "ms": 423.2085000257939,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     }
+    ]
+   }
+  },
+  {
+   "base": {
+    "openMs": 357.0002999622375,
+    "steps": [
+     {
+      "step": "Start order",
+      "ms": 422.08999989088625,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Check availability",
+      "ms": 421.9297000672668,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Confirm order",
+      "ms": 390.51049994304776,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Finish",
+      "ms": 402.47900004033,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     }
+    ]
+   },
+   "new": {
+    "openMs": 471.69350006151944,
+    "steps": [
+     {
+      "step": "Start order",
+      "ms": 288.95119996741414,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Check availability",
+      "ms": 363.2546999724582,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Confirm order",
+      "ms": 267.0769999967888,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Finish",
+      "ms": 267.7574000554159,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     }
+    ]
+   }
+  },
+  {
+   "new": {
+    "openMs": 453.243299969472,
+    "steps": [
+     {
+      "step": "Start order",
+      "ms": 283.27999997418374,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Check availability",
+      "ms": 344.0653000725433,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Confirm order",
+      "ms": 271.051499992609,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Finish",
+      "ms": 249.29479998536408,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     }
+    ]
+   },
+   "base": {
+    "openMs": 302.0963999442756,
+    "steps": [
+     {
+      "step": "Start order",
+      "ms": 399.42060003522784,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Check availability",
+      "ms": 392.1739999204874,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Confirm order",
+      "ms": 391.69389999005944,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Finish",
+      "ms": 384.04160004574805,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     }
+    ]
+   }
+  },
+  {
+   "base": {
+    "openMs": 337.8412000602111,
+    "steps": [
+     {
+      "step": "Start order",
+      "ms": 387.24339997861534,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Check availability",
+      "ms": 406.3965999521315,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Confirm order",
+      "ms": 392.69460004288703,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Finish",
+      "ms": 417.65630000736564,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     }
+    ]
+   },
+   "new": {
+    "openMs": 450.54570003412664,
+    "steps": [
+     {
+      "step": "Start order",
+      "ms": 312.9225999582559,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Check availability",
+      "ms": 358.1703999079764,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Confirm order",
+      "ms": 264.5807999651879,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Finish",
+      "ms": 263.0199999548495,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     }
+    ]
+   }
+  },
+  {
+   "new": {
+    "openMs": 415.035100071691,
+    "steps": [
+     {
+      "step": "Start order",
+      "ms": 281.1764000216499,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Check availability",
+      "ms": 364.78709999937564,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Confirm order",
+      "ms": 264.5659999689087,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Finish",
+      "ms": 265.998899936676,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     }
+    ]
+   },
+   "base": {
+    "openMs": 318.22390004526824,
+    "steps": [
+     {
+      "step": "Start order",
+      "ms": 402.9996000463143,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Check availability",
+      "ms": 391.57459989655763,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Confirm order",
+      "ms": 391.52179996017367,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Finish",
+      "ms": 408.39529992081225,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     }
+    ]
+   }
+  },
+  {
+   "base": {
+    "openMs": 335.53309994749725,
+    "steps": [
+     {
+      "step": "Start order",
+      "ms": 423.88650006614625,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Check availability",
+      "ms": 391.53170003555715,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Confirm order",
+      "ms": 405.13169998303056,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Finish",
+      "ms": 377.59349995758384,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     }
+    ]
+   },
+   "new": {
+    "openMs": 448.8384999567643,
+    "steps": [
+     {
+      "step": "Start order",
+      "ms": 267.6780999172479,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Check availability",
+      "ms": 359.17429998517036,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Confirm order",
+      "ms": 252.03370000235736,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Finish",
+      "ms": 283.8750999653712,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     }
+    ]
+   }
+  },
+  {
+   "new": {
+    "openMs": 430.2670999895781,
+    "steps": [
+     {
+      "step": "Start order",
+      "ms": 268.9945000456646,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Check availability",
+      "ms": 346.6743000317365,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Confirm order",
+      "ms": 251.41079991590232,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Finish",
+      "ms": 270.4780000494793,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     }
+    ]
+   },
+   "base": {
+    "openMs": 327.83259998541325,
+    "steps": [
+     {
+      "step": "Start order",
+      "ms": 402.0994999445975,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Check availability",
+      "ms": 393.33800005260855,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Confirm order",
+      "ms": 407.88259997498244,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Finish",
+      "ms": 390.66859998274595,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     }
+    ]
+   }
+  },
+  {
+   "base": {
+    "openMs": 338.98470003623515,
+    "steps": [
+     {
+      "step": "Start order",
+      "ms": 429.9110999563709,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Check availability",
+      "ms": 388.8206999981776,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Confirm order",
+      "ms": 406.318899942562,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Finish",
+      "ms": 390.4037999454886,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     }
+    ]
+   },
+   "new": {
+    "openMs": 457.84759998787194,
+    "steps": [
+     {
+      "step": "Start order",
+      "ms": 287.17179992236197,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Check availability",
+      "ms": 374.39900008030236,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Confirm order",
+      "ms": 267.05779996700585,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Finish",
+      "ms": 279.58530001342297,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     }
+    ]
+   }
+  },
+  {
+   "new": {
+    "openMs": 456.64460002444685,
+    "steps": [
+     {
+      "step": "Start order",
+      "ms": 294.74799998570234,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Check availability",
+      "ms": 374.9146999325603,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Confirm order",
+      "ms": 280.10910004377365,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Finish",
+      "ms": 265.06959996186197,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     }
+    ]
+   },
+   "base": {
+    "openMs": 307.28950002230704,
+    "steps": [
+     {
+      "step": "Start order",
+      "ms": 399.13949999026954,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Check availability",
+      "ms": 404.8961999360472,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Confirm order",
+      "ms": 392.64830003958195,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Finish",
+      "ms": 404.4672000454739,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     }
+    ]
+   }
+  },
+  {
+   "base": {
+    "openMs": 318.311300012283,
+    "steps": [
+     {
+      "step": "Start order",
+      "ms": 408.9293999131769,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Check availability",
+      "ms": 391.70959999319166,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Confirm order",
+      "ms": 391.25670003704727,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Finish",
+      "ms": 406.8571999669075,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     }
+    ]
+   },
+   "new": {
+    "openMs": 462.903399951756,
+    "steps": [
+     {
+      "step": "Start order",
+      "ms": 276.94679994601756,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Check availability",
+      "ms": 366.1594999721274,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Confirm order",
+      "ms": 296.82340007275343,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Finish",
+      "ms": 294.19029993005097,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     }
+    ]
+   }
+  },
+  {
+   "new": {
+    "openMs": 455.5596000282094,
+    "steps": [
+     {
+      "step": "Start order",
+      "ms": 310.0754999322817,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Check availability",
+      "ms": 386.09690009616315,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Confirm order",
+      "ms": 280.66389996092767,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Finish",
+      "ms": 267.85849989391863,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     }
+    ]
+   },
+   "base": {
+    "openMs": 342.3755000112578,
+    "steps": [
+     {
+      "step": "Start order",
+      "ms": 410.7275999849662,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Check availability",
+      "ms": 396.75710001029074,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Confirm order",
+      "ms": 416.07749997638166,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Finish",
+      "ms": 409.77149992249906,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     }
+    ]
+   }
+  },
+  {
+   "base": {
+    "openMs": 333.58680002857,
+    "steps": [
+     {
+      "step": "Start order",
+      "ms": 408.1486000213772,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Check availability",
+      "ms": 406.39380004722625,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Confirm order",
+      "ms": 399.74040002562106,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Finish",
+      "ms": 394.2066999152303,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     }
+    ]
+   },
+   "new": {
+    "openMs": 464.4211999839172,
+    "steps": [
+     {
+      "step": "Start order",
+      "ms": 276.69389999937266,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Check availability",
+      "ms": 357.945500058122,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Confirm order",
+      "ms": 272.8524000849575,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Finish",
+      "ms": 272.98750006593764,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     }
+    ]
+   }
+  },
+  {
+   "new": {
+    "openMs": 458.8258999865502,
+    "steps": [
+     {
+      "step": "Start order",
+      "ms": 291.19279992301017,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Check availability",
+      "ms": 373.8983999937773,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Confirm order",
+      "ms": 279.73589999601245,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Finish",
+      "ms": 249.5473000453785,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     }
+    ]
+   },
+   "base": {
+    "openMs": 314.71700000111014,
+    "steps": [
+     {
+      "step": "Start order",
+      "ms": 413.4703000308946,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Check availability",
+      "ms": 420.95300008077174,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Confirm order",
+      "ms": 389.8796000285074,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Finish",
+      "ms": 402.53059996757656,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     }
+    ]
+   }
+  },
+  {
+   "base": {
+    "openMs": 314.4478000467643,
+    "steps": [
+     {
+      "step": "Start order",
+      "ms": 412.67729992978275,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Check availability",
+      "ms": 409.320899983868,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Confirm order",
+      "ms": 406.18569997604936,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Finish",
+      "ms": 403.87740009464324,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     }
+    ]
+   },
+   "new": {
+    "openMs": 443.65349994041026,
+    "steps": [
+     {
+      "step": "Start order",
+      "ms": 291.4308999897912,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Check availability",
+      "ms": 358.52789995260537,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Confirm order",
+      "ms": 280.9290000004694,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     },
+     {
+      "step": "Finish",
+      "ms": 264.9550000205636,
+      "correct": true,
+      "catchupMs": 0.0,
+      "catchupCalls": 0
+     }
+    ]
+   }
+  }
+ ],
+ "summary": {
+  "base": {
+   "pageMs": {
+    "median": 1609.8,
+    "p95": 1663.1,
+    "mean": 1614.9,
+    "n": 24
+   },
+   "correctSteps": 96,
+   "of": 96,
+   "extraObserveCalls": 0,
+   "perStep": {
+    "1 Start order": {
+     "actMs": {
+      "median": 410.3,
+      "p95": 429.9,
+      "mean": 412.4,
+      "n": 24
+     },
+     "correct": 24,
+     "of": 24,
+     "withCatchupMs": {
+      "median": 410.3,
+      "p95": 429.9,
+      "mean": 412.4,
+      "n": 24
+     }
+    },
+    "2 Check availability": {
+     "actMs": {
+      "median": 406.4,
+      "p95": 421.1,
+      "mean": 403.1,
+      "n": 24
+     },
+     "correct": 24,
+     "of": 24,
+     "withCatchupMs": {
+      "median": 406.4,
+      "p95": 421.1,
+      "mean": 403.1,
+      "n": 24
+     }
+    },
+    "3 Confirm order": {
+     "actMs": {
+      "median": 398.5,
+      "p95": 416.1,
+      "mean": 399.1,
+      "n": 24
+     },
+     "correct": 24,
+     "of": 24,
+     "withCatchupMs": {
+      "median": 398.5,
+      "p95": 416.1,
+      "mean": 399.1,
+      "n": 24
+     }
+    },
+    "4 Finish": {
+     "actMs": {
+      "median": 403.2,
+      "p95": 421.4,
+      "mean": 400.2,
+      "n": 24
+     },
+     "correct": 24,
+     "of": 24,
+     "withCatchupMs": {
+      "median": 403.2,
+      "p95": 421.4,
+      "mean": 400.2,
+      "n": 24
+     }
+    }
+   }
+  },
+  "new": {
+   "pageMs": {
+    "median": 1195.1,
+    "p95": 1261.8,
+    "mean": 1199.1,
+    "n": 24
+   },
+   "correctSteps": 96,
+   "of": 96,
+   "extraObserveCalls": 0,
+   "perStep": {
+    "1 Start order": {
+     "actMs": {
+      "median": 286.0,
+      "p95": 310.1,
+      "mean": 286.5,
+      "n": 24
+     },
+     "correct": 24,
+     "of": 24,
+     "withCatchupMs": {
+      "median": 286.0,
+      "p95": 310.1,
+      "mean": 286.5,
+      "n": 24
+     }
+    },
+    "2 Check availability": {
+     "actMs": {
+      "median": 359.8,
+      "p95": 386.1,
+      "mean": 364.6,
+      "n": 24
+     },
+     "correct": 24,
+     "of": 24,
+     "withCatchupMs": {
+      "median": 359.8,
+      "p95": 386.1,
+      "mean": 364.6,
+      "n": 24
+     }
+    },
+    "3 Confirm order": {
+     "actMs": {
+      "median": 272.0,
+      "p95": 296.8,
+      "mean": 273.5,
+      "n": 24
+     },
+     "correct": 24,
+     "of": 24,
+     "withCatchupMs": {
+      "median": 272.0,
+      "p95": 296.8,
+      "mean": 273.5,
+      "n": 24
+     }
+    },
+    "4 Finish": {
+     "actMs": {
+      "median": 276.3,
+      "p95": 294.2,
+      "mean": 274.5,
+      "n": 24
+     },
+     "correct": 24,
+     "of": 24,
+     "withCatchupMs": {
+      "median": 276.3,
+      "p95": 294.2,
+      "mean": 274.5,
+      "n": 24
+     }
+    }
+   }
+  }
+ }
+}
