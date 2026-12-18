@@ -1,6 +1,6 @@
 ---
 name: edge-cli
-description: Drive web pages fast in the agent's own Microsoft Edge session with edgecli - plan runs decided by System One (Luna for unsure steps), numbered page controls, visible/headless switch and handover to the user.
+description: Browser and web page (Webseite) tasks without a dedicated domain skill - open a URL, read, click, fill and submit forms in the agent's own Microsoft Edge session with edgecli instead of Playwright. Plan runs decided by System One (Luna for unsure steps), numbered page controls, visible/headless switch and handover to the user.
 ---
 
 Use `edgecli` for web pages instead of Playwright or UIA clicks on a browser window. It runs the agent's own
