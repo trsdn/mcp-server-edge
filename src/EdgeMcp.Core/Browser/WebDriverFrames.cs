@@ -50,10 +50,25 @@ internal sealed class WebDriver : RunLoop.IDriver
 
     public static async Task<WebDriver> AttachAsync(CdpConnection connection, string targetId, CancellationToken cancellationToken)
     {
-        var attached = await connection.SendAsync("Target.attachToTarget", new { targetId, flatten = true },
-            cancellationToken: cancellationToken);
+        JsonElement attached;
+        try
+        {
+            attached = await connection.SendAsync("Target.attachToTarget", new { targetId, flatten = true },
+                cancellationToken: cancellationToken);
+        }
+        catch (CdpException ex) when (IsUnknownTarget(ex))
+        {
+            throw UnknownTab(targetId);
+        }
+
         return new WebDriver(connection, attached.GetProperty("sessionId").GetString()!, targetId);
     }
+
+    internal static bool IsUnknownTarget(CdpException ex) =>
+        ex.Message.Contains("No target with given id", StringComparison.OrdinalIgnoreCase);
+
+    internal static ArgumentException UnknownTab(string tab) =>
+        new($"Tab '{tab}' is not open in this browser. Use a tab id returned by open or tabs (edge_open/edge_tabs, edgecli open/tabs).");
 
     public async Task DetachAsync()
     {

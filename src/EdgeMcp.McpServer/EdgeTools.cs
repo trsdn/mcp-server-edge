@@ -50,7 +50,7 @@ public sealed class EdgeTools
         Run(() => EdgeService.OpenAsync(url, null, null, cancellationToken));
 
     [McpServerTool(Name = "edge_navigate")]
-    [Description("Navigate a tab to an address and return its numbered controls.")]
+    [Description("Navigate an open tab (id from edge_open or edge_tabs) to an address and return its numbered controls. To start browsing, use edge_open.")]
     public static Task<string> Navigate(string tab, string url, CancellationToken cancellationToken = default) =>
         Run(() => EdgeService.NavigateAsync(tab, url, null, null, cancellationToken));
 

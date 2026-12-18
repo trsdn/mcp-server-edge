@@ -137,7 +137,15 @@ internal static class EdgeService
     public static async Task<object> CloseAsync(string tab, string? browser, string? cdp, CancellationToken cancellationToken)
     {
         var connection = await ConnectAsync(browser, cdp, cancellationToken);
-        await connection.SendAsync("Target.closeTarget", new { targetId = tab }, cancellationToken: cancellationToken);
+        try
+        {
+            await connection.SendAsync("Target.closeTarget", new { targetId = tab }, cancellationToken: cancellationToken);
+        }
+        catch (CdpException ex) when (WebDriver.IsUnknownTarget(ex))
+        {
+            throw WebDriver.UnknownTab(tab);
+        }
+
         return new { closed = tab };
     }
 
